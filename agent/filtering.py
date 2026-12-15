@@ -35,7 +35,8 @@ TECH = [r"\biphone\b", r"\bsmartphones?\b", r"\bsamsung galaxy\b", r"\bgalaxy\b"
         r"\bapple watch\b", r"\bmontres? connectees?\b", r"\bgopro\b", r"\bdrones?\b", r"\bdji\b",
         r"\bappareils? photo\b", r"\breflex\b", r"\bhybride\b", r"\benceintes?\b", r"\bsonos\b",
         r"\bbarre de son\b", r"\bmeta quest\b", r"\bcasque vr\b", r"\btrottinettes? electriques?\b",
-        r"\bvelos? electriques?\b", r"\bvae\b", r"\bcarte graphique\b", r"\becran\b"]
+        r"\bvelos? electriques?\b", r"\bvae\b", r"\bcarte graphique\b", r"\becran\b",
+        r"\bconnectee?s?\b", r"\bcameras?\b", r"\bimprimante 3d\b", r"\bstation electrique\b", r"\bbatterie externe\b"]
 BIG = [r"\bvoitures?\b", r"\bvehicules?\b", r"\bautomobile\b", r"\bmotos?\b", r"\bscooters?\b",
        r"\btesla\b", r"\bpeugeot \d{3,4}\b", r"\brenault\b", r"\bfiat 500\b", r"\bmini cooper\b"]
 

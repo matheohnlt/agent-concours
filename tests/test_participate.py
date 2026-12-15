@@ -76,3 +76,17 @@ def test_quiz_with_answers(browser):
 def test_duplicate(browser):
     r = Participant(browser, ID).play((FIX / "form_ok.html").as_uri(), already=lambda u: True)
     assert r.status == "duplicate"
+
+
+def test_picks_contest_form_not_newsletter(browser):
+    p = Participant(browser, ID)
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.goto((FIX / "form_newsletter.html").as_uri())
+    fr, scan = p._find_form(page)
+    ok, why = p._fill(fr, scan)
+    assert ok, why
+    assert page.locator("[name=fn]").input_value() == "Jean"
+    assert page.locator("[name=hp]").input_value() == ""          # piège anti-robot laissé vide
+    assert page.locator("[name=rules]").is_checked()
+    ctx.close()

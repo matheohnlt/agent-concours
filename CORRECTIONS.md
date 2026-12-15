@@ -8,6 +8,10 @@ Journal des corrections, ajustements et décisions, du plus récent au plus anci
 - Jeu-concours.biz publie souvent les réponses aux questions : l'agent répond maintenant aux questionnaires quand les réponses sont connues (cases à cocher et champs texte), et les ignore sinon (questions qui changent chaque jour).
 - Doublons : un même concours listé sur les deux annuaires n'est joué qu'une fois (adresse de la page mémorisée).
 - Nouvelles exclusions vues sur les vrais concours : « Nécessite une ligne SFR active », jeux sur présentation d'une carte.
+- Vu sur un vrai concours (Maison et Domotique, serrure Nuki 459 €) : la page contient aussi un formulaire newsletter avec un champ e-mail. L'agent choisit maintenant le formulaire qui parle de règlement / participation et qui a le plus de champs, pas le premier champ e-mail venu.
+- Même page : piège anti-robot « Ne pas remplir ». Vérifié par un test : l'agent laisse ces champs vides.
+- Les objets connectés (serrures, caméras, thermostats…) comptent comme high-tech.
+- ⚠️ Limite découverte : ce même site détecte une connexion depuis les États-Unis. Les serveurs gratuits de GitHub sont aux États-Unis, donc certains concours « France uniquement » pourraient refuser ou annuler la participation. Solution possible plus tard : un petit serveur ou un proxy en France (payant, quelques euros par mois).
 
 ## 2026-12-15 – Test WhatsApp
 
