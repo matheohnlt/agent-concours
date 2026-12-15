@@ -72,3 +72,7 @@ def gmail_credentials() -> tuple[str, str]:
 
 def callmebot_credentials() -> tuple[str, str]:
     return _env("CALLMEBOT_PHONE"), _env("CALLMEBOT_APIKEY")
+
+
+def notify_email() -> str:
+    return _env("NOTIFY_EMAIL")

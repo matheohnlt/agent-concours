@@ -3,7 +3,7 @@
 - trie le courrier dans des libellés : Concours/Gagné, Concours/Confirmations, Concours/Pubs, Concours/Suspect ;
 - clique (simple requête web) sur les liens de confirmation, seulement pour les sites où l'agent a joué ;
 - n'ouvre jamais de pièce jointe, n'exécute rien ;
-- prévient sur WhatsApp à chaque gain probable ;
+- prévient Mathéo par mail (sur son adresse principale) à chaque gain probable ;
 - met à la corbeille les pubs de plus de 30 jours.
 """
 from __future__ import annotations
@@ -143,14 +143,18 @@ class Mailbox:
             stats[kind] += 1
             if kind == "win":
                 self.hist.add_win(sender=_domain(sender), subject=subject[:150])
-                notify.whatsapp(f"🎉 Tu as peut-être GAGNÉ un concours !\nDe : {_domain(sender)}\nSujet : {subject[:150]}\n"
-                                f"Ouvre la boîte dédiée ({self.addr}), dossier Concours/Gagné, et réponds à l'organisateur "
-                                f"si on te demande tes coordonnées. Ne paie jamais rien pour recevoir un lot.")
+                notify.alert(f"🎉 Gain probable : {subject[:80]}",
+                             f"L'agent a reçu un mail de gain de {_domain(sender)} (où il a bien participé).\n"
+                             f"Le mail original est joint. S'il demande une réponse ou tes coordonnées, réponds vite "
+                             f"depuis la boîte dédiée ({self.addr}), dossier Concours/Gagné.\n"
+                             f"Un vrai organisateur ne demande jamais de payer ni de coordonnées bancaires.",
+                             msgdata[0][1])
             elif kind == "suspect":
                 self.hist.event("suspect", sender=_domain(sender), subject=subject[:120])
-                notify.whatsapp(f"⚠️ Mail « vous avez gagné » d'un expéditeur inconnu ({_domain(sender)}).\n"
-                                f"Sujet : {subject[:150]}\nC'est peut-être une arnaque : vérifie avant de cliquer, "
-                                f"et ne donne jamais de coordonnées bancaires. Rangé dans Concours/Suspect.")
+                notify.alert(f"⚠️ Gain douteux : {subject[:80]}",
+                             f"Mail « vous avez gagné » d'un expéditeur où l'agent n'a pas joué ({_domain(sender)}).\n"
+                             f"C'est peut-être une arnaque : ne clique sur rien et ne donne aucune coordonnée bancaire. "
+                             f"Il est rangé dans Concours/Suspect de la boîte dédiée. Le mail est joint pour vérifier.")
             elif kind == "confirm":
                 for u in confirm_links(sender, text, html, self.hist):
                     try:

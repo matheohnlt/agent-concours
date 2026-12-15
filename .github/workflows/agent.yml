@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "run, mail, summary, preview ou whatsapp (test)"
+        description: "run, preview, mail, summary ou test-alerte"
         default: "run"
         type: choice
-        options: [run, preview, mail, summary, whatsapp]
+        options: [run, preview, mail, summary, test-alerte]
       dry_run:
         description: "Remplir sans envoyer (true/false)"
         default: "false"
@@ -48,7 +48,7 @@ jobs:
           IN_DRY: ${{ inputs.dry_run }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            case "$IN_COMMAND" in run|mail|summary|preview|whatsapp) c="$IN_COMMAND";; *) c="preview";; esac
+            case "$IN_COMMAND" in run|mail|summary|preview|test-alerte) c="$IN_COMMAND";; *) c="preview";; esac
             [ "$IN_DRY" = "true" ] && c="$c --dry-run"
           elif [ "$SCHEDULE" = "17 7 * * *" ]; then c="run"; else c="mail"; fi
           echo "args=$c" >> "$GITHUB_OUTPUT"
@@ -57,6 +57,7 @@ jobs:
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
           CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
           CIVILITE: ${{ secrets.CIVILITE }}
@@ -83,10 +84,7 @@ jobs:
       - name: Alerte si l'agent plante
         if: failure()
         env:
-          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
-          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
-        run: |
-          [ -z "$CALLMEBOT_APIKEY" ] && exit 0
-          curl -s -G "https://api.callmebot.com/whatsapp.php" \
-            --data-urlencode "phone=$CALLMEBOT_PHONE" --data-urlencode "apikey=$CALLMEBOT_APIKEY" \
-            --data-urlencode "text=⚠️ L'agent concours a planté aujourd'hui (voir l'onglet Actions du dépôt)." > /dev/null
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: python -c "from agent import notify; notify.alert('Agent en panne', 'Le passage automatique a échoué. Rien à faire de ton côté, Claude regardera les journaux (onglet Actions du dépôt).')" || true

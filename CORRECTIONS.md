@@ -2,6 +2,12 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-16 – Alertes par mail au lieu de WhatsApp
+
+- CallMeBot n'accepte plus de nouveaux utilisateurs : les alertes passent par mail, envoyées depuis la boîte dédiée vers l'adresse principale de Mathéo (secret `NOTIFY_EMAIL`), avec le mail de l'organisateur joint.
+- Plus de résumé hebdomadaire automatique : Claude donne les nouvelles dans la conversation du projet (l'historique est dans `data/history.json`).
+- Test : Actions → Agent concours → Run workflow → `test-alerte`.
+
 ## 2026-12-16 (nuit) – Deuxième source et questionnaires
 
 - Ajout de Jeu-concours.biz comme source (nouveautés, bientôt clos, meilleurs, tirages, quotidiens, high-tech).

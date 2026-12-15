@@ -2,9 +2,9 @@
 
   python -m agent.main run        # passage quotidien : collecte, filtre, participation, boîte mail
   python -m agent.main mail       # tri de la boîte mail seul (plusieurs fois par jour)
-  python -m agent.main summary    # résumé hebdomadaire sur WhatsApp
+  python -m agent.main summary    # résumé de la semaine (affiché, et envoyé par mail si configuré)
   python -m agent.main preview    # affiche les concours retenus, sans participer
-  python -m agent.main whatsapp   # envoie un message de test sur WhatsApp
+  python -m agent.main test-alerte  # envoie un mail de test sur l'adresse principale
 Options : --dry-run (remplit les formulaires sans les envoyer), --limit N
 """
 from __future__ import annotations
@@ -80,16 +80,15 @@ def cmd_run(args) -> int:
                         prize=v.prize, value=v.value)
             if r.status == "won":
                 hist.add_win(organizer=c.organizer, prize=v.prize, value=v.value, url=r.final_url)
-                notify.whatsapp(f"🎉 Instant gagnant : la page de {c.organizer} affiche « gagné » !\n"
-                                f"Lot : {v.prize[:150]}\nUn mail de confirmation devrait arriver dans la boîte dédiée.")
+                notify.alert(f"🎉 Instant gagnant chez {c.organizer}",
+                             f"La page du concours affiche « gagné » !\nLot : {v.prize[:150]}\nPage : {r.final_url}\n"
+                             f"Un mail de confirmation devrait arriver dans la boîte dédiée.")
         browser.close()
     hist.event("run", **{k: int(n) for k, n in stats.items()})
     hist.save()
     LOG.info("bilan du passage : %s", dict(stats))
     if not args.no_mail:
         cmd_mail(args, hist)
-    if date.today().weekday() == 6 and not args.no_summary:   # dimanche
-        cmd_summary(args, hist)
     return 0
 
 
@@ -132,25 +131,24 @@ def cmd_summary(args, hist: History | None = None) -> int:
         msg += f"Principales raisons d'abandon : {top}\n"
     if len(runs) < 5:
         msg += "⚠️ L'agent a peu tourné cette semaine, à vérifier sur GitHub (onglet Actions).\n"
-    notify.whatsapp(msg)
+    notify.alert("Résumé de la semaine", msg)
     return 0
 
 
-def cmd_whatsapp(args) -> int:
-    log.register_secrets(list(config.callmebot_credentials()))
-    ok = notify.whatsapp("✅ Test réussi : l'agent concours peut t'envoyer des messages WhatsApp.")
+def cmd_test_alert(args) -> int:
+    log.register_secrets([config.gmail_credentials()[1]] + list(config.callmebot_credentials()))
+    ok = notify.alert("✅ Test d'alerte", "Si tu lis ce mail, l'agent concours saura te prévenir quand tu gagnes.")
     return 0 if ok else 1
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="agent")
-    ap.add_argument("command", choices=["run", "mail", "summary", "preview", "whatsapp"])
+    ap.add_argument("command", choices=["run", "mail", "summary", "preview", "test-alerte"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-mail", action="store_true")
-    ap.add_argument("--no-summary", action="store_true")
     ap.add_argument("--limit", type=int, default=config.MAX_PARTICIPATIONS_PER_RUN)
     args = ap.parse_args(argv)
-    return {"run": cmd_run, "mail": cmd_mail, "summary": cmd_summary, "preview": cmd_preview, "whatsapp": cmd_whatsapp}[args.command](args)
+    return {"run": cmd_run, "mail": cmd_mail, "summary": cmd_summary, "preview": cmd_preview, "test-alerte": cmd_test_alert}[args.command](args)
 
 
 if __name__ == "__main__":
