@@ -12,7 +12,8 @@ HISTORY_FILE = DATA_DIR / "history.json"
 MIN_VALUE_EUR = 100            # valeur minimale d'un lot
 HISTORY_TTL_DAYS = 180         # durée de conservation de l'historique (les gains sont gardés à vie)
 ADS_TTL_DAYS = 30              # les pubs sont supprimées de la boîte mail après ce délai
-MAX_PARTICIPATIONS_PER_RUN = 60
+MAX_PARTICIPATIONS_PER_RUN = 80
+MAX_RUN_MINUTES = 40           # le job GitHub est coupé à 60 min : on garde de la marge
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"

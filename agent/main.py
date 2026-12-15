@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import time
 from collections import Counter
 from datetime import date, timedelta
 
@@ -23,13 +24,20 @@ from .storage import History
 LOG = log.get()
 
 
+SOURCE_COUNTS: dict[str, int] = {}
+
+
 def collect() -> list[tuple]:
     contests = []
     for fetch in SOURCES:
+        name = fetch.__module__.rsplit(".", 1)[-1]
         try:
-            contests += fetch()
+            got = fetch()
         except Exception as e:  # noqa: BLE001 - une source en panne ne bloque pas les autres
-            LOG.error("source en échec : %s", e)
+            LOG.error("source %s en échec : %s", name, e)
+            got = []
+        SOURCE_COUNTS[name] = len(got)
+        contests += got
     kept = []
     reasons = Counter()
     for c in contests:
@@ -65,14 +73,22 @@ def cmd_run(args) -> int:
     hist = History.load()
     todo = [(c, v) for c, v in collect() if hist.should_play(c.key, c.is_daily, c.is_weekly)]
     LOG.info("%d concours à jouer aujourd'hui", len(todo))
+    _health_alerts(hist)
     stats = Counter()
+    reasons = Counter()
+    deadline = time.monotonic() + config.MAX_RUN_MINUTES * 60
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
         player = Participant(browser, ident, dry_run=dry)
         for c, v in todo[: args.limit]:
+            if time.monotonic() > deadline:
+                LOG.info("durée maximale atteinte : la suite sera jouée demain")
+                break
             r = player.play(c.url, already=lambda u, c=c: hist.page_played(u, c.is_daily, c.is_weekly),
                             answers=c.answers)
             stats[r.status] += 1
+            if r.status in ("skipped", "failed"):
+                reasons[r.reason.split(" (")[0][:50]] += 1
             LOG.info("%-8s %s | %s | %s", r.status, c.organizer, v.prize[:60], r.reason)
             if (dry and r.status == "skipped" and "test à blanc" in r.reason) or r.status == "duplicate":
                 continue   # rien n'a été envoyé : on n'enregistre pas
@@ -84,12 +100,35 @@ def cmd_run(args) -> int:
                              f"La page du concours affiche « gagné » !\nLot : {v.prize[:150]}\nPage : {r.final_url}\n"
                              f"Un mail de confirmation devrait arriver dans la boîte dédiée.")
         browser.close()
-    hist.event("run", **{k: int(n) for k, n in stats.items()})
+    hist.event("run", **{k: int(n) for k, n in stats.items()}, sources=dict(SOURCE_COUNTS),
+               top_reasons=dict(reasons.most_common(5)))
+    tried = stats["entered"] + stats["failed"] + stats["won"]
+    if not dry and tried >= 5 and stats["entered"] + stats["won"] == 0:
+        _alert_once(hist, "zero_entries", "Aucune participation réussie aujourd'hui",
+                    f"{tried} tentatives, aucune réussie. Causes principales : {dict(reasons.most_common(3))}.\n"
+                    f"Les sites bloquent peut-être les serveurs GitHub. Rien à faire de ton côté, Claude regardera.")
     hist.save()
     LOG.info("bilan du passage : %s", dict(stats))
     if not args.no_mail:
         cmd_mail(args, hist)
     return 0
+
+
+def _alert_once(hist: History, key: str, subject: str, text: str, every_days: int = 3) -> None:
+    """Évite de spammer : une même alerte au plus tous les `every_days` jours."""
+    last = hist.data.setdefault("alerts", {}).get(key, "")
+    if last and last > (date.today() - timedelta(days=every_days)).isoformat():
+        return
+    if notify.alert(subject, text):
+        hist.data["alerts"][key] = date.today().isoformat()
+
+
+def _health_alerts(hist: History) -> None:
+    dead = [n for n, k in SOURCE_COUNTS.items() if k == 0]
+    if dead:
+        _alert_once(hist, "source_" + "_".join(dead), "Un annuaire de concours ne répond plus",
+                    f"Aucun concours récupéré sur : {', '.join(dead)}. Le site a peut-être changé ou bloque "
+                    f"les serveurs GitHub. L'agent continue avec les autres. Rien à faire de ton côté.")
 
 
 def cmd_mail(args, hist: History | None = None) -> int:

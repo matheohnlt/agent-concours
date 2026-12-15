@@ -2,6 +2,13 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-16 – Surveillance et durée
+
+- Alerte mail (au plus tous les 3 jours) si un annuaire ne renvoie plus aucun concours (site modifié ou blocage) ou si une journée finit sans aucune participation réussie.
+- Chaque passage enregistre le nombre de concours par source et les principales causes d'abandon, pour que Claude puisse diagnostiquer sans relancer.
+- Passage limité à 40 minutes (le job GitHub est coupé à 60) : le reste est joué le lendemain.
+- Ajout de `ARCHITECTURE.md` : explication technique complète.
+
 ## 2026-12-16 – Alertes par mail au lieu de WhatsApp
 
 - CallMeBot n'accepte plus de nouveaux utilisateurs : les alertes passent par mail, envoyées depuis la boîte dédiée vers l'adresse principale de Mathéo (secret `NOTIFY_EMAIL`), avec le mail de l'organisateur joint.

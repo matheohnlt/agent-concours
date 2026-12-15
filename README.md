@@ -51,4 +51,4 @@ python -m agent.main test-alerte      # mail de test sur l'adresse principale
 python -m pytest -q                   # tests
 ```
 
-Le fichier [CORRECTIONS.md](CORRECTIONS.md) trace les corrections et améliorations successives.
+Le fonctionnement technique est détaillé dans [ARCHITECTURE.md](ARCHITECTURE.md). Le fichier [CORRECTIONS.md](CORRECTIONS.md) trace les corrections et améliorations successives.
