@@ -65,3 +65,14 @@ def test_quiz_skipped(browser):
 def test_landing_then_form(browser):
     r = Participant(browser, ID).play((FIX / "form_landing.html").as_uri())
     assert r.status == "entered", r
+
+
+def test_quiz_with_answers(browser):
+    p = Participant(browser, ID)
+    r = p.play((FIX / "form_quiz_answers.html").as_uri(), answers=["R1 : Sylvester Stallone", "R2 : 3"])
+    assert r.status == "entered", r
+
+
+def test_duplicate(browser):
+    r = Participant(browser, ID).play((FIX / "form_ok.html").as_uri(), already=lambda u: True)
+    assert r.status == "duplicate"

@@ -1,0 +1,7 @@
+<html><body><form onsubmit="event.preventDefault(); document.body.innerText='Merci pour votre participation ' + JSON.stringify(Object.fromEntries(new FormData(this)));">
+<input type="email" name="email" required>
+<p>Qui joue Rocky ?</p>
+<label><input type="radio" name="q1" value="a"> Arnold Schwarzenegger</label>
+<label><input type="radio" name="q1" value="b"> Sylvester Stallone</label>
+<p>Combien de films ?</p><input name="q2" required>
+<button type="submit">Valider</button></form></body></html>

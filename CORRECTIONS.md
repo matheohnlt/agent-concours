@@ -2,6 +2,17 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-16 (nuit) – Deuxième source et questionnaires
+
+- Ajout de Jeu-concours.biz comme source (nouveautés, bientôt clos, meilleurs, tirages, quotidiens, high-tech).
+- Jeu-concours.biz publie souvent les réponses aux questions : l'agent répond maintenant aux questionnaires quand les réponses sont connues (cases à cocher et champs texte), et les ignore sinon (questions qui changent chaque jour).
+- Doublons : un même concours listé sur les deux annuaires n'est joué qu'une fois (adresse de la page mémorisée).
+- Nouvelles exclusions vues sur les vrais concours : « Nécessite une ligne SFR active », jeux sur présentation d'une carte.
+
+## 2026-12-15 – Test WhatsApp
+
+- Ajout de la commande `whatsapp` (Actions → Agent concours → Run workflow → whatsapp) pour vérifier CallMeBot sans attendre un gain.
+
 ## 2026-12-15 – Version 1
 
 - Base : pas d'outil existant complet en français. Inspiré de Yatcobot / BotTwitter (X) et des scripts Selenium de concours ; réécrit avec Playwright.
@@ -11,12 +22,8 @@ Journal des corrections, ajustements et décisions, du plus récent au plus anci
 - Choix « case offres partenaires » : décochée si facultative (moins de spam).
 - Valeur estimée seulement si l'organisateur est identifiable (nom de domaine) ou a au moins 3 commentaires.
 
-## 2026-12-15 – Test WhatsApp
-
-- Ajout de la commande `whatsapp` (Actions → Agent concours → Run workflow → whatsapp) pour vérifier CallMeBot sans attendre un gain.
-
 ## À faire
 
-- Ajouter Jeu-concours.biz et Dealabs comme sources.
+- Ajouter Dealabs comme source.
 - Ajouter X (Twitter) après validation du compte.
 - Ajuster les mots-clés après les premiers passages réels (voir le résumé hebdomadaire).

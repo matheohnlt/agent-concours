@@ -18,6 +18,7 @@ class Contest:
     end_date: date | None = None
     tags: list[str] = field(default_factory=list)     # « Tirage au sort », « Instagram », « Fréquence quotidienne »…
     comments: int = 0
+    answers: list[str] = field(default_factory=list)  # réponses aux questions publiées par l'annuaire
 
     @property
     def key(self) -> str:

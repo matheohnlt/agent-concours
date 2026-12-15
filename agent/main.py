@@ -70,10 +70,11 @@ def cmd_run(args) -> int:
         browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
         player = Participant(browser, ident, dry_run=dry)
         for c, v in todo[: args.limit]:
-            r = player.play(c.url)
+            r = player.play(c.url, already=lambda u, c=c: hist.page_played(u, c.is_daily, c.is_weekly),
+                            answers=c.answers)
             stats[r.status] += 1
             LOG.info("%-8s %s | %s | %s", r.status, c.organizer, v.prize[:60], r.reason)
-            if dry and r.status == "skipped" and "test à blanc" in r.reason:
+            if (dry and r.status == "skipped" and "test à blanc" in r.reason) or r.status == "duplicate":
                 continue   # rien n'a été envoyé : on n'enregistre pas
             hist.record(c.key, r.status, organizer=c.organizer, url=r.final_url, reason=r.reason,
                         prize=v.prize, value=v.value)

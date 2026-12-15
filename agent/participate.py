@@ -144,14 +144,17 @@ def _pick_option(key: str, options: list[list[str]], ident: Identity) -> str | N
 class Participant:
     def __init__(self, browser: Browser, ident: Identity, dry_run: bool = False):
         self.browser, self.ident, self.dry_run = browser, ident, dry_run
+        self.answers: list[str] = []
 
-    def play(self, url: str) -> Result:
+    def play(self, url: str, already=None, answers: list[str] | None = None) -> Result:
+        """`already(page_url)` renvoie True si cette page a déjà été jouée (même concours vu sur 2 annuaires)."""
         ctx = self.browser.new_context(user_agent=config.USER_AGENT, locale="fr-FR",
                                        timezone_id="Europe/Paris", viewport={"width": 1280, "height": 900})
         ctx.set_default_timeout(15000)
         page = ctx.new_page()
+        self.answers = [re.sub(r"^R\d+\s*:\s*", "", a).strip() for a in (answers or [])]
         try:
-            return self._play(page, url)
+            return self._play(page, url, already)
         except PWTimeout:
             return Result("failed", "délai dépassé", page.url)
         except Exception as e:  # noqa: BLE001 - un site cassé ne doit jamais arrêter l'agent
@@ -159,9 +162,11 @@ class Participant:
         finally:
             ctx.close()
 
-    def _play(self, page: Page, url: str) -> Result:
+    def _play(self, page: Page, url: str, already=None) -> Result:
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
         _settle(page)
+        if already and already(page.url):
+            return Result("duplicate", "déjà joué via un autre annuaire", page.url)
         _dismiss_cookies(page)
         for attempt in range(3):
             frame, scan = self._find_form(page)
@@ -241,8 +246,21 @@ class Participant:
                         _safe_check(loc, True)
                         radios_done.add(group)
                     continue
-                if req and not any(r["name"] == f["name"] and r["checked"] for r in scan["fields"]):
-                    return False, f"question à choix inconnue ({label[:40]})"
+                group_fields = [r for r in scan["fields"] if r["type"] == "radio" and r["name"] == f["name"]]
+                if any(r["checked"] for r in group_fields):
+                    radios_done.add(group)
+                    continue
+                if self.answers:
+                    ans = _n(self.answers[0])
+                    hit = next((r for r in group_fields if ans and (ans in _n(r["label"]) or
+                                                                     _n(r["value"]) == ans)), None)
+                    if hit:
+                        _safe_check(fr.locator(f'[data-agent-idx="{hit["idx"]}"]'), True)
+                        self.answers.pop(0)
+                        radios_done.add(group)
+                        continue
+                if req or self.answers:
+                    return False, f"question à choix sans réponse connue ({label[:40]})"
                 continue
             if f["tag"] == "select":
                 if not key:
@@ -258,6 +276,9 @@ class Participant:
                 continue
             if not key:
                 if req and not f["value"]:
+                    if self.answers and f["tag"] in ("input", "textarea"):
+                        loc.fill(self.answers.pop(0))
+                        continue
                     return False, f"champ inconnu obligatoire ({label[:40]})"
                 continue
             value = _value_for(key, self.ident)

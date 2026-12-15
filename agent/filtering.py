@@ -95,7 +95,7 @@ UNSUPPORTED_TAGS = ["instagram", "facebook", "tiktok", "twitter", "youtube", "sn
                     "courrier", "sms", "magasin", "achat", "quiz", "question"]
 UNSUPPORTED_CONDITIONS = [r"titulaires? d", r"clients?\b", r"adherents?", r"porteurs? de la carte",
                           r"abonnes?\b", r"membres?\b", r"residant (en|a) (belgique|suisse|luxembourg|monaco)"
-                          r"(?! .*france)", r"reserve aux (moins|mineurs)", r"\b(moins de 18|mineurs?)\b"]
+                          r"(?! .*france)", r"reserve aux (moins|mineurs)", r"necessite", r"ligne .{0,25}active", r"sur presentation", r"\b(moins de 18|mineurs?)\b"]
 
 
 @dataclass
@@ -159,6 +159,10 @@ def supported(c: Contest) -> tuple[bool, str]:
     if any(t in tags for t in UNSUPPORTED_TAGS):
         return False, "réseau social ou participation hors formulaire"
     p = norm(c.principle)
+    if c.answers and re.search(r"questions?|quiz|repondez", p) and not re.search(r"change chaque jour", p):
+        # l'annuaire publie les réponses : on peut répondre au questionnaire
+        p = re.sub(r"\+?\s*(repondez a )?(\d+ )?(questions?|quiz)", " ", p)
+        p = re.sub(r"repondez", " ", p)
     if _any(UNSUPPORTED_PRINCIPLE, p):
         return False, "participation impossible à automatiser proprement"
     if "coordonnees" not in p and "formulaire" not in p and "inscri" not in p and p:

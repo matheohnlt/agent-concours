@@ -2,9 +2,9 @@
 
 Agent 100 % automatique qui, chaque jour :
 
-1. **collecte** les jeux concours français sur [Le Démon du Jeu](https://www.ledemondujeu.com) (tirages au sort et instants gagnants) ;
+1. **collecte** les jeux concours français sur [Le Démon du Jeu](https://www.ledemondujeu.com) et [Jeu-concours.biz](https://www.jeu-concours.biz) (tirages au sort et instants gagnants) ;
 2. **filtre** : un lot pertinent d'au moins 100 € (argent d'abord, puis high-tech, consoles, grosses cartes cadeaux, voitures ; pas de voyage, d'électroménager ni de mode). Valeur estimée quand elle manque, seulement sur les concours sérieux ;
-3. **participe** seul aux concours « laissez vos coordonnées » avec l'adresse mail dédiée. Il ignore les sites avec captcha, les créations de compte, les quiz, les réseaux sociaux, les achats et les cartes bancaires. Il décoche les cases « offres partenaires » facultatives ;
+3. **participe** seul aux concours « laissez vos coordonnées » avec l'adresse mail dédiée. Il répond aux questionnaires quand l'annuaire publie les réponses. Il ignore les sites avec captcha, les créations de compte, les quiz sans réponse connue, les réseaux sociaux, les achats et les cartes bancaires. Il décoche les cases « offres partenaires » facultatives ;
 4. **gère la boîte mail** dédiée : tri en libellés (`Concours/Gagné`, `Confirmations`, `Pubs`, `Suspect`), confirmation des participations, pubs mises à la corbeille au bout de 30 jours ;
 5. **prévient sur WhatsApp** à chaque gain probable, plus un résumé chaque dimanche.
 
