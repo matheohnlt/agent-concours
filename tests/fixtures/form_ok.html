@@ -1,0 +1,17 @@
+<html><body><h1>Gagnez une PS5</h1>
+<div id="res"></div>
+<form id="f" onsubmit="event.preventDefault(); document.getElementById('f').remove(); document.getElementById('res').innerText='Merci, votre participation est enregistrée ! ' + JSON.stringify(Object.fromEntries(new FormData(this)));">
+ <label><input type="radio" name="civ" value="mme"> Madame</label>
+ <label><input type="radio" name="civ" value="m"> Monsieur</label>
+ <input name="lastname" placeholder="*Nom" required>
+ <input name="firstname" placeholder="*Prénom" required>
+ <input type="email" name="email" placeholder="*Email" required>
+ <label for="cp">Code postal</label><input id="cp" name="zip">
+ <select name="dob_d"><option value="">Jour</option><option>01</option><option>15</option></select>
+ <select name="dob_m"><option value="">Mois</option><option value="3">Mars</option><option value="4">Avril</option></select>
+ <select name="dob_y"><option value="">Année</option><option>1999</option><option>2001</option></select>
+ <select name="pays"><option value="">Pays</option><option value="BE">Belgique</option><option value="FR">France</option></select>
+ <label><input type="checkbox" name="news"> Recevoir les offres de nos partenaires</label>
+ <label><input type="checkbox" name="rules" required> J'accepte le règlement du jeu</label>
+ <button type="submit">Je participe</button>
+</form></body></html>

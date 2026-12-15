@@ -1,0 +1,90 @@
+name: Agent concours
+
+on:
+  schedule:
+    - cron: "17 7 * * *"     # passage quotidien (8 h 17, heure de Paris en hiver)
+    - cron: "5 12,18 * * *"  # tri de la boîte mail l'après-midi et le soir
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "run, mail, summary ou preview"
+        default: "run"
+      dry_run:
+        description: "Remplir sans envoyer (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-concours
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Choisir la commande
+        id: cmd
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          IN_COMMAND: ${{ inputs.command }}
+          IN_DRY: ${{ inputs.dry_run }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$IN_COMMAND" in run|mail|summary|preview) c="$IN_COMMAND";; *) c="preview";; esac
+            [ "$IN_DRY" = "true" ] && c="$c --dry-run"
+          elif [ "$SCHEDULE" = "17 7 * * *" ]; then c="run"; else c="mail"; fi
+          echo "args=$c" >> "$GITHUB_OUTPUT"
+
+      - name: Lancer l'agent
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          CIVILITE: ${{ secrets.CIVILITE }}
+          PRENOM: ${{ secrets.PRENOM }}
+          NOM: ${{ secrets.NOM }}
+          DATE_NAISSANCE: ${{ secrets.DATE_NAISSANCE }}
+          ADRESSE: ${{ secrets.ADRESSE }}
+          CODE_POSTAL: ${{ secrets.CODE_POSTAL }}
+          VILLE: ${{ secrets.VILLE }}
+          TELEPHONE: ${{ secrets.TELEPHONE }}
+        run: python -m agent.main ${{ steps.cmd.outputs.args }}
+
+      - name: Sauvegarder l'historique
+        if: always()
+        run: |
+          [ -f data/history.json ] || exit 0
+          git config user.name "agent-concours"
+          git config user.email "agent-concours@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Historique mis à jour ($(date +%F))"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
+      - name: Alerte si l'agent plante
+        if: failure()
+        env:
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+        run: |
+          [ -z "$CALLMEBOT_APIKEY" ] && exit 0
+          curl -s -G "https://api.callmebot.com/whatsapp.php" \
+            --data-urlencode "phone=$CALLMEBOT_PHONE" --data-urlencode "apikey=$CALLMEBOT_APIKEY" \
+            --data-urlencode "text=⚠️ L'agent concours a planté aujourd'hui (voir l'onglet Actions du dépôt)." > /dev/null

@@ -1,0 +1,18 @@
+# Fichier de corrections
+
+Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
+
+## 2026-12-15 – Version 1
+
+- Base : pas d'outil existant complet en français. Inspiré de Yatcobot / BotTwitter (X) et des scripts Selenium de concours ; réécrit avec Playwright.
+- Source retenue : Le Démon du Jeu (structure stable en `<article>`, pas de connexion requise). Jeu-concours.biz et Dealabs à ajouter ensuite.
+- Constat sur un vrai site (Merinos, lot 215 €) : protégé par reCAPTCHA invisible → la détection du captcha cherche aussi les mentions « protégé par reCAPTCHA » dans la page.
+- Écartés volontairement : réseaux sociaux, panels de sondages (Opinagora, Surveylama…), jeux réservés aux porteurs d'une carte bancaire (Priceless), quiz, achats.
+- Choix « case offres partenaires » : décochée si facultative (moins de spam).
+- Valeur estimée seulement si l'organisateur est identifiable (nom de domaine) ou a au moins 3 commentaires.
+
+## À faire
+
+- Ajouter Jeu-concours.biz et Dealabs comme sources.
+- Ajouter X (Twitter) après validation du compte.
+- Ajuster les mots-clés après les premiers passages réels (voir le résumé hebdomadaire).
