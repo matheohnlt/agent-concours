@@ -11,6 +11,10 @@ Journal des corrections, ajustements et décisions, du plus récent au plus anci
 - Choix « case offres partenaires » : décochée si facultative (moins de spam).
 - Valeur estimée seulement si l'organisateur est identifiable (nom de domaine) ou a au moins 3 commentaires.
 
+## 2026-12-15 – Test WhatsApp
+
+- Ajout de la commande `whatsapp` (Actions → Agent concours → Run workflow → whatsapp) pour vérifier CallMeBot sans attendre un gain.
+
 ## À faire
 
 - Ajouter Jeu-concours.biz et Dealabs comme sources.

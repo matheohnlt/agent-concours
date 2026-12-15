@@ -4,6 +4,7 @@
   python -m agent.main mail       # tri de la boîte mail seul (plusieurs fois par jour)
   python -m agent.main summary    # résumé hebdomadaire sur WhatsApp
   python -m agent.main preview    # affiche les concours retenus, sans participer
+  python -m agent.main whatsapp   # envoie un message de test sur WhatsApp
 Options : --dry-run (remplit les formulaires sans les envoyer), --limit N
 """
 from __future__ import annotations
@@ -134,15 +135,21 @@ def cmd_summary(args, hist: History | None = None) -> int:
     return 0
 
 
+def cmd_whatsapp(args) -> int:
+    log.register_secrets(list(config.callmebot_credentials()))
+    ok = notify.whatsapp("✅ Test réussi : l'agent concours peut t'envoyer des messages WhatsApp.")
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="agent")
-    ap.add_argument("command", choices=["run", "mail", "summary", "preview"])
+    ap.add_argument("command", choices=["run", "mail", "summary", "preview", "whatsapp"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-mail", action="store_true")
     ap.add_argument("--no-summary", action="store_true")
     ap.add_argument("--limit", type=int, default=config.MAX_PARTICIPATIONS_PER_RUN)
     args = ap.parse_args(argv)
-    return {"run": cmd_run, "mail": cmd_mail, "summary": cmd_summary, "preview": cmd_preview}[args.command](args)
+    return {"run": cmd_run, "mail": cmd_mail, "summary": cmd_summary, "preview": cmd_preview, "whatsapp": cmd_whatsapp}[args.command](args)
 
 
 if __name__ == "__main__":

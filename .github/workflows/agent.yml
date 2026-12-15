@@ -7,8 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "run, mail, summary ou preview"
+        description: "run, mail, summary, preview ou whatsapp (test)"
         default: "run"
+        type: choice
+        options: [run, preview, mail, summary, whatsapp]
       dry_run:
         description: "Remplir sans envoyer (true/false)"
         default: "false"
@@ -46,7 +48,7 @@ jobs:
           IN_DRY: ${{ inputs.dry_run }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            case "$IN_COMMAND" in run|mail|summary|preview) c="$IN_COMMAND";; *) c="preview";; esac
+            case "$IN_COMMAND" in run|mail|summary|preview|whatsapp) c="$IN_COMMAND";; *) c="preview";; esac
             [ "$IN_DRY" = "true" ] && c="$c --dry-run"
           elif [ "$SCHEDULE" = "17 7 * * *" ]; then c="run"; else c="mail"; fi
           echo "args=$c" >> "$GITHUB_OUTPUT"
