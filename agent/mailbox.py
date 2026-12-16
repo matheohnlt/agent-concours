@@ -1,6 +1,6 @@
-"""Gestion de la boîte Gmail dédiée (IMAP + mot de passe d'application).
+"""Gestion de la boîte mail dédiée (GMX, IMAP standard).
 
-- trie le courrier dans des libellés : Concours/Gagné, Concours/Confirmations, Concours/Pubs, Concours/Suspect ;
+- trie le courrier dans des dossiers : « Concours Gagné », « Concours Confirmations », « Concours Pubs », « Concours Suspect » ;
 - clique (simple requête web) sur les liens de confirmation, seulement pour les sites où l'agent a joué ;
 - n'ouvre jamais de pièce jointe, n'exécute rien ;
 - prévient Mathéo par mail (sur son adresse principale) à chaque gain probable ;
@@ -24,9 +24,9 @@ from . import config, log, notify
 from .storage import History
 
 LOG = log.get()
-HOST = "imap.gmail.com"
-LABELS = {"win": "Concours/Gagné", "confirm": "Concours/Confirmations", "ads": "Concours/Pubs",
-          "suspect": "Concours/Suspect", "done": "Concours/Traité"}
+FOLDERS = {"win": "Concours Gagné", "confirm": "Concours Confirmations", "ads": "Concours Pubs",
+           "suspect": "Concours Suspect"}
+TRASH_NAMES = ["Trash", "Corbeille", "Papierkorb", "Deleted Items", "Éléments supprimés"]
 
 WIN = re.compile(
     r"vous (avez|etes|êtes) (bien )?(gagn|remport|été tiré|ete tire|été désigné|ete designe|l.heureu|le gagnant|la gagnante)|"
@@ -110,14 +110,15 @@ def confirm_links(sender: str, text: str, html: str, hist: History) -> list[str]
 class Mailbox:
     def __init__(self, hist: History):
         self.hist = hist
-        self.addr, self.pwd = config.gmail_credentials()
+        self.addr, self.pwd = config.mail_credentials()
         self.imap: imaplib.IMAP4_SSL | None = None
 
     def __enter__(self):
-        self.imap = imaplib.IMAP4_SSL(HOST)
+        host, port = config.imap_server()
+        self.imap = imaplib.IMAP4_SSL(host, port)
         self.imap.login(self.addr, self.pwd)
-        for label in LABELS.values():
-            self.imap.create(_q(label))   # déjà existant = erreur ignorée
+        for folder in FOLDERS.values():
+            self.imap.create(_q(folder))   # déjà existant = erreur ignorée
         return self
 
     def __exit__(self, *exc):
@@ -146,7 +147,7 @@ class Mailbox:
                 notify.alert(f"🎉 Gain probable : {subject[:80]}",
                              f"L'agent a reçu un mail de gain de {_domain(sender)} (où il a bien participé).\n"
                              f"Le mail original est joint. S'il demande une réponse ou tes coordonnées, réponds vite "
-                             f"depuis la boîte dédiée ({self.addr}), dossier Concours/Gagné.\n"
+                             f"depuis la boîte dédiée ({self.addr}), dossier « Concours Gagné ».\n"
                              f"Un vrai organisateur ne demande jamais de payer ni de coordonnées bancaires.",
                              msgdata[0][1])
             elif kind == "suspect":
@@ -154,7 +155,7 @@ class Mailbox:
                 notify.alert(f"⚠️ Gain douteux : {subject[:80]}",
                              f"Mail « vous avez gagné » d'un expéditeur où l'agent n'a pas joué ({_domain(sender)}).\n"
                              f"C'est peut-être une arnaque : ne clique sur rien et ne donne aucune coordonnée bancaire. "
-                             f"Il est rangé dans Concours/Suspect de la boîte dédiée. Le mail est joint pour vérifier.")
+                             f"Il est rangé dans le dossier « Concours Suspect » de la boîte dédiée. Le mail est joint pour vérifier.")
             elif kind == "confirm":
                 for u in confirm_links(sender, text, html, self.hist):
                     try:
@@ -162,40 +163,52 @@ class Mailbox:
                         stats["clicked"] += r.status_code < 400
                     except requests.RequestException:
                         pass
-            self._move(uid, LABELS[kind])
+            self._move(uid, _q(FOLDERS[kind]))
         self.imap.expunge()
         LOG.info("boîte mail : %s", stats)
         return stats
 
     def purge_ads(self, days: int = config.ADS_TTL_DAYS) -> int:
         trash = self._trash_folder()
-        if not trash:
-            return 0
-        typ, _ = self.imap.select(_q(LABELS["ads"]))
+        typ, _ = self.imap.select(_q(FOLDERS["ads"]))
         if typ != "OK":
             return 0
         before = (date.today() - timedelta(days=days)).strftime("%d-%b-%Y")
         typ, data = self.imap.uid("search", None, f"BEFORE {before}")
         uids = (data[0] or b"").split()
         for uid in uids:
-            self._move(uid, trash)
+            if trash:
+                self._move(uid, f'"{trash}"')
+            else:
+                self.imap.uid("STORE", uid, "+FLAGS", r"(\Deleted)")
         self.imap.expunge()
-        LOG.info("boîte mail : %d pubs anciennes mises à la corbeille", len(uids))
+        LOG.info("boîte mail : %d pubs anciennes supprimées", len(uids))
         return len(uids)
 
     def _move(self, uid: bytes, folder: str) -> None:
-        typ, _ = self.imap.uid("MOVE", uid, _q(folder))
+        """`folder` est déjà encodé et entre guillemets."""
+        try:
+            typ, _ = self.imap.uid("MOVE", uid, folder)
+        except imaplib.IMAP4.error:
+            typ = "NO"
         if typ != "OK":
-            self.imap.uid("COPY", uid, _q(folder))
+            self.imap.uid("COPY", uid, folder)
             self.imap.uid("STORE", uid, "+FLAGS", r"(\Deleted)")
 
     def _trash_folder(self) -> str | None:
         typ, data = self.imap.list()
+        names = []
         for line in data or []:
             s = line.decode(errors="replace")
+            m = re.search(r'"([^"]+)"\s*$', s) or re.search(r"(\S+)\s*$", s)
+            if not m:
+                continue
             if r"\Trash" in s:
-                m = re.search(r'"([^"]+)"\s*$', s) or re.search(r"(\S+)\s*$", s)
-                return m.group(1) if m else None
+                return m.group(1)
+            names.append(m.group(1))
+        for n in names:
+            if n in TRASH_NAMES or any(_imap_utf7(t) == n for t in TRASH_NAMES):
+                return n
         return None
 
 
@@ -221,3 +234,4 @@ def _imap_utf7(s: str) -> str:
             buf.append(ch)
     flush()
     return "".join(out)
+

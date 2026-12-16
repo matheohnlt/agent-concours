@@ -40,7 +40,7 @@ annuaires ──► collecte ──► filtre ──► historique ──► nav
    - associe chaque champ à une donnée (prénom, nom, e-mail, date de naissance en un ou trois champs, adresse, code postal, ville, pays, téléphone, civilité) avec des expressions régulières ; coche le règlement, décoche les offres partenaires facultatives, laisse vides les pièges anti-robot ;
    - abandonne proprement si un champ obligatoire est inconnu, si un mot de passe est demandé (création de compte) ou s'il y a un captcha ;
    - envoie, attend, puis lit la page : « merci », « participation enregistrée », « perdu » = participation faite ; « vous avez gagné » = alerte immédiate.
-5. **Boîte mail** (`agent/mailbox.py`). Connexion IMAP à Gmail avec le mot de passe d'application. Chaque mail de la boîte de réception est classé puis déplacé dans un libellé :
+5. **Boîte mail** (`agent/mailbox.py`). Connexion IMAP à la boîte GMX dédiée (`imap.gmx.com:993`, SSL ; envoi des alertes par `mail.gmx.com:587`, STARTTLS). Chaque mail de la boîte de réception est classé puis déplacé dans un dossier :
    - **Gagné** : formulation de gain + expéditeur d'un site où l'agent a joué → alerte mail vers ton adresse principale, avec l'original en pièce jointe ;
    - **Suspect** : formulation de gain mais expéditeur inconnu → alerte « probable arnaque » ;
    - **Confirmations** : l'agent appelle le lien de confirmation, uniquement s'il pointe vers un site où il a joué ;

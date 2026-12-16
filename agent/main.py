@@ -66,7 +66,7 @@ def cmd_run(args) -> int:
     from .participate import Participant
 
     ident = config.load_identity()
-    log.register_secrets(ident.secrets() + [config.gmail_credentials()[1]] + list(config.callmebot_credentials()))
+    log.register_secrets(ident.secrets() + [config.mail_credentials()[1]] + list(config.callmebot_credentials()))
     dry = args.dry_run or not ident.is_complete
     if not ident.is_complete:
         LOG.warning("identité incomplète dans les secrets GitHub : mode test à blanc (aucun envoi)")
@@ -134,7 +134,7 @@ def _health_alerts(hist: History) -> None:
 def cmd_mail(args, hist: History | None = None) -> int:
     from .mailbox import Mailbox
 
-    addr, pwd = config.gmail_credentials()
+    addr, pwd = config.mail_credentials()
     if not addr or not pwd:
         LOG.warning("boîte mail non configurée : étape ignorée")
         return 0
@@ -175,7 +175,7 @@ def cmd_summary(args, hist: History | None = None) -> int:
 
 
 def cmd_test_alert(args) -> int:
-    log.register_secrets([config.gmail_credentials()[1]] + list(config.callmebot_credentials()))
+    log.register_secrets([config.mail_credentials()[1]] + list(config.callmebot_credentials()))
     ok = notify.alert("✅ Test d'alerte", "Si tu lis ce mail, l'agent concours saura te prévenir quand tu gagnes.")
     return 0 if ok else 1
 

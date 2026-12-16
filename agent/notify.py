@@ -26,10 +26,10 @@ def alert(subject: str, text: str, original: bytes | None = None) -> bool:
 
 
 def _email(subject: str, text: str, original: bytes | None) -> bool:
-    addr, pwd = config.gmail_credentials()
+    addr, pwd = config.mail_credentials()
     to = config.notify_email()
     if not (addr and pwd and to):
-        LOG.warning("alerte mail non configurée (GMAIL_ADDRESS, GMAIL_APP_PASSWORD, NOTIFY_EMAIL)")
+        LOG.warning("alerte mail non configurée (MAIL_ADDRESS, MAIL_PASSWORD, NOTIFY_EMAIL)")
         return False
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = addr, to, f"[Agent concours] {subject}"
@@ -37,7 +37,11 @@ def _email(subject: str, text: str, original: bytes | None) -> bool:
     if original:
         msg.add_attachment(original, maintype="message", subtype="rfc822", filename="mail-original.eml")
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+        host, port = config.smtp_server()
+        smtp = smtplib.SMTP_SSL(host, port, timeout=30) if port == 465 else smtplib.SMTP(host, port, timeout=30)
+        with smtp as s:
+            if port != 465:
+                s.starttls()
             s.login(addr, pwd)
             s.send_message(msg)
     except (smtplib.SMTPException, OSError) as e:

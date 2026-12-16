@@ -5,7 +5,7 @@ Agent 100 % automatique qui, chaque jour :
 1. **collecte** les jeux concours français sur [Le Démon du Jeu](https://www.ledemondujeu.com) et [Jeu-concours.biz](https://www.jeu-concours.biz) (tirages au sort et instants gagnants) ;
 2. **filtre** : un lot pertinent d'au moins 100 € (argent d'abord, puis high-tech, consoles, grosses cartes cadeaux, voitures ; pas de voyage, d'électroménager ni de mode). Valeur estimée quand elle manque, seulement sur les concours sérieux ;
 3. **participe** seul aux concours « laissez vos coordonnées » avec l'adresse mail dédiée. Il répond aux questionnaires quand l'annuaire publie les réponses. Il ignore les sites avec captcha, les créations de compte, les quiz sans réponse connue, les réseaux sociaux, les achats et les cartes bancaires. Il décoche les cases « offres partenaires » facultatives ;
-4. **gère la boîte mail** dédiée : tri en libellés (`Concours/Gagné`, `Confirmations`, `Pubs`, `Suspect`), confirmation des participations, pubs mises à la corbeille au bout de 30 jours ;
+4. **gère la boîte mail** dédiée : tri en dossiers (`Concours Gagné`, `Concours Confirmations`, `Concours Pubs`, `Concours Suspect`), confirmation des participations, pubs mises à la corbeille au bout de 30 jours ;
 5. **te prévient par mail**, sur ton adresse principale, à chaque gain probable (le mail de l'organisateur est joint, pour pouvoir répondre vite).
 
 Il tourne gratuitement sur GitHub Actions (`.github/workflows/agent.yml`) et ne consomme aucun token d'IA.
@@ -16,8 +16,8 @@ Dans **Settings → Secrets and variables → Actions → New repository secret*
 
 | Secret | Contenu |
 |---|---|
-| `GMAIL_ADDRESS` | l'adresse Gmail dédiée |
-| `GMAIL_APP_PASSWORD` | le mot de passe d'application Gmail (16 lettres, pas le vrai mot de passe) |
+| `MAIL_ADDRESS` | l'adresse GMX dédiée (ex. `prenom.concours@gmx.fr`) |
+| `MAIL_PASSWORD` | le mot de passe de ce compte GMX (compte qui ne sert qu'aux concours) |
 | `NOTIFY_EMAIL` | ton adresse principale, celle que tu regardes souvent (pour les alertes de gain) |
 | `CIVILITE` | `M` ou `Mme` |
 | `PRENOM`, `NOM` | ton prénom et ton nom |

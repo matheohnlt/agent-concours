@@ -58,7 +58,7 @@ def load_identity() -> Identity:
         civilite=_env("CIVILITE") or "M",
         prenom=_env("PRENOM"),
         nom=_env("NOM"),
-        email=_env("GMAIL_ADDRESS"),
+        email=_env("MAIL_ADDRESS"),
         date_naissance=_env("DATE_NAISSANCE"),
         adresse=_env("ADRESSE"),
         code_postal=_env("CODE_POSTAL"),
@@ -67,8 +67,17 @@ def load_identity() -> Identity:
     )
 
 
-def gmail_credentials() -> tuple[str, str]:
-    return _env("GMAIL_ADDRESS"), _env("GMAIL_APP_PASSWORD")
+def mail_credentials() -> tuple[str, str]:
+    return _env("MAIL_ADDRESS"), _env("MAIL_PASSWORD")
+
+
+# Boîte dédiée GMX (gmx.fr utilise les serveurs gmx.com). Modifiables par variables d'environnement.
+def imap_server() -> tuple[str, int]:
+    return _env("MAIL_IMAP_HOST") or "imap.gmx.com", int(_env("MAIL_IMAP_PORT") or 993)
+
+
+def smtp_server() -> tuple[str, int]:
+    return _env("MAIL_SMTP_HOST") or "mail.gmx.com", int(_env("MAIL_SMTP_PORT") or 587)
 
 
 def callmebot_credentials() -> tuple[str, str]:

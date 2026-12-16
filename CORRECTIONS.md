@@ -2,6 +2,14 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-16 – Passage de Gmail à GMX
+
+- Google bloquait la création du Gmail : la boîte dédiée devient une adresse GMX.fr.
+- Connexion IMAP `imap.gmx.com:993` (SSL), envoi des alertes par `mail.gmx.com:587` (STARTTLS), identifiant = adresse complète, mot de passe du compte. Serveurs modifiables par variables `MAIL_IMAP_HOST`, `MAIL_SMTP_HOST`… au besoin.
+- Secrets renommés : `MAIL_ADDRESS` et `MAIL_PASSWORD` (au lieu de `GMAIL_*`).
+- Plus de logique propre à Gmail : vrais dossiers IMAP (« Concours Gagné », « Concours Pubs »…), corbeille trouvée par l'attribut \Trash ou par son nom (Corbeille, Trash…), suppression directe sinon.
+- Test ajouté avec un faux serveur IMAP.
+
 ## 2026-12-16 – Surveillance et durée
 
 - Alerte mail (au plus tous les 3 jours) si un annuaire ne renvoie plus aucun concours (site modifié ou blocage) ou si une journée finit sans aucune participation réussie.
