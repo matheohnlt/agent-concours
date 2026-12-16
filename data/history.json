@@ -1,0 +1,926 @@
+{
+ "domains": {},
+ "events": [
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485331",
+   "kind": "skipped",
+   "organizer": "La Boiserie",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384676",
+   "kind": "skipped",
+   "organizer": "projectxparis.com",
+   "reason": "captcha",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485471",
+   "kind": "skipped",
+   "organizer": "Project X Paris",
+   "reason": "captcha",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:385131",
+   "kind": "skipped",
+   "organizer": "smyrilline.com",
+   "reason": "captcha",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384667",
+   "kind": "skipped",
+   "organizer": "corsica-ferries.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485241",
+   "kind": "skipped",
+   "organizer": "SNCF",
+   "reason": "captcha",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485140",
+   "kind": "skipped",
+   "organizer": "IKEA",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:368296",
+   "kind": "skipped",
+   "organizer": "joy-pepsico.eu",
+   "reason": "captcha",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:463862",
+   "kind": "skipped",
+   "organizer": "Lipton",
+   "reason": "captcha",
+   "time": "09:44"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485164",
+   "kind": "skipped",
+   "organizer": "Ouest-France",
+   "reason": "captcha",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:486263",
+   "kind": "skipped",
+   "organizer": "Paris Basketball",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485208",
+   "kind": "skipped",
+   "organizer": "Voyages Pirates",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:381644",
+   "kind": "skipped",
+   "organizer": "freegun.com",
+   "reason": "captcha",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384382",
+   "kind": "skipped",
+   "organizer": "bmstores.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384533",
+   "kind": "skipped",
+   "organizer": "wunderlich.de",
+   "reason": "captcha",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:481515",
+   "kind": "skipped",
+   "organizer": "Freegun",
+   "reason": "captcha",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:385208",
+   "kind": "skipped",
+   "organizer": "parisbasketball.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384473",
+   "kind": "skipped",
+   "organizer": "sncf-connect.com",
+   "reason": "captcha",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384368",
+   "kind": "failed",
+   "organizer": "groupechopard.com",
+   "reason": "erreur: Error: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.ledemondujeu.com/toconc.php?c=384368\nCall log:\n  - navigating to \"",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384654",
+   "kind": "skipped",
+   "organizer": "poitiers.aushopping.com",
+   "reason": "captcha",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:454303",
+   "kind": "skipped",
+   "organizer": "St Hubert",
+   "reason": "captcha",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:484061",
+   "kind": "skipped",
+   "organizer": "Carrefour Assurance",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:45"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485438",
+   "kind": "skipped",
+   "organizer": "Aushopping Poitiers Sud",
+   "reason": "captcha",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384444",
+   "kind": "skipped",
+   "organizer": "voyagespirates.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:385856",
+   "kind": "skipped",
+   "organizer": "leprogres.fr",
+   "reason": "captcha",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384032",
+   "kind": "skipped",
+   "organizer": "speedyjeu.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384030",
+   "kind": "skipped",
+   "organizer": "hager.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384603",
+   "kind": "skipped",
+   "organizer": "umusic.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:484980",
+   "kind": "skipped",
+   "organizer": "Hager",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485344",
+   "kind": "skipped",
+   "organizer": "Universal Music",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:486970",
+   "kind": "skipped",
+   "organizer": "AMD",
+   "reason": "captcha",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:484982",
+   "kind": "skipped",
+   "organizer": "Idées Box",
+   "reason": "captcha",
+   "time": "09:46"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:486991",
+   "kind": "skipped",
+   "organizer": "Campaillette",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:47"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384713",
+   "kind": "skipped",
+   "organizer": "enes.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:47"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384483",
+   "kind": "skipped",
+   "organizer": "ici.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:47"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384387",
+   "kind": "skipped",
+   "organizer": "but.fr",
+   "reason": "captcha",
+   "time": "09:47"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:487548",
+   "kind": "skipped",
+   "organizer": "Son-Vidéo",
+   "reason": "captcha",
+   "time": "09:47"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485126",
+   "kind": "skipped",
+   "organizer": "But",
+   "reason": "captcha",
+   "time": "09:47"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485526",
+   "kind": "skipped",
+   "organizer": "Enes",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485279",
+   "kind": "skipped",
+   "organizer": "Fransat",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:487276",
+   "kind": "skipped",
+   "organizer": "La Residence",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384305",
+   "kind": "skipped",
+   "organizer": "infinity-area.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:385824",
+   "kind": "skipped",
+   "organizer": "laresidencedeveloppement.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:386183",
+   "kind": "skipped",
+   "organizer": "legrand-jeu.fr",
+   "reason": "captcha",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384699",
+   "kind": "skipped",
+   "organizer": "intersport.fr",
+   "reason": "captcha",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384304",
+   "kind": "skipped",
+   "organizer": "ideesbox.com",
+   "reason": "captcha",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384404",
+   "kind": "skipped",
+   "organizer": "centr-auto-plaine.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:48"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "ledemondujeu:384446",
+   "kind": "skipped",
+   "organizer": "illicado.com",
+   "reason": "captcha",
+   "time": "09:49"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:485211",
+   "kind": "skipped",
+   "organizer": "Illicado",
+   "reason": "captcha",
+   "time": "09:49"
+  },
+  {
+   "date": "2026-12-16",
+   "key": "jeuconcoursbiz:369828",
+   "kind": "skipped",
+   "organizer": "Cdiscount",
+   "reason": "captcha",
+   "time": "09:49"
+  },
+  {
+   "date": "2026-12-16",
+   "failed": 1,
+   "kind": "run",
+   "skipped": 57,
+   "sources": {
+    "jeuconcoursbiz": 218,
+    "ledemondujeu": 1340
+   },
+   "time": "09:49",
+   "top_reasons": {
+    "aucun formulaire trouvé": 23,
+    "captcha": 26,
+    "erreur: Error: Page.goto: net::ERR_TOO_MANY_REDIRE": 1,
+    "test à blanc : formulaire rempli, non envoyé": 8
+   }
+  }
+ ],
+ "pages": {},
+ "participations": {
+  "jeuconcoursbiz:369828": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Cdiscount",
+   "prize": "6 bons d'achat Cdiscount de 500 euros",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
+  },
+  "jeuconcoursbiz:454303": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "St Hubert",
+   "prize": "1 vélo électrique Decathlon",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1200
+  },
+  "jeuconcoursbiz:463862": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Lipton",
+   "prize": "1 virement de 1000 euros",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1000
+  },
+  "jeuconcoursbiz:481515": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Freegun",
+   "prize": "1 moto KTM 390 SMC R 2025",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 3000
+  },
+  "jeuconcoursbiz:484061": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Carrefour Assurance",
+   "prize": "1 vélo électrique avec un équipement de sécurité",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 1200
+  },
+  "jeuconcoursbiz:484980": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Hager",
+   "prize": "1 iPhone 17",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 800
+  },
+  "jeuconcoursbiz:484982": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Idées Box",
+   "prize": "06 décembre : 1 appareil photo étanche Kodak",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 600
+  },
+  "jeuconcoursbiz:485126": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "But",
+   "prize": "1 téléviseur QLED 55 pouces",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
+  },
+  "jeuconcoursbiz:485140": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "IKEA",
+   "prize": "24 décembre : 5 bons de réduction Ikea de 2000 euros sur un dressing Pax",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 2000
+  },
+  "jeuconcoursbiz:485164": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Ouest-France",
+   "prize": "1 chèque cadeau de 1000 euros",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1000
+  },
+  "jeuconcoursbiz:485208": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Voyages Pirates",
+   "prize": "1 bon GetYourGuide de 200 euros",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 200
+  },
+  "jeuconcoursbiz:485211": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Illicado",
+   "prize": "1 carte cadeau Illicado de 1000 euros",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1000
+  },
+  "jeuconcoursbiz:485241": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "SNCF",
+   "prize": "15 week-ends de location de voiture Avis",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 15000
+  },
+  "jeuconcoursbiz:485279": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Fransat",
+   "prize": "1 TV Samsung 4K 55 pouces",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 500
+  },
+  "jeuconcoursbiz:485331": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "La Boiserie",
+   "prize": "Des lots surprises (plus de 30.000 euros de cadeaux)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 30000
+  },
+  "jeuconcoursbiz:485344": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Universal Music",
+   "prize": "1 iPhone 16",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 800
+  },
+  "jeuconcoursbiz:485438": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Aushopping Poitiers Sud",
+   "prize": "1 iPhone 18 Pro 256 Go",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1100
+  },
+  "jeuconcoursbiz:485471": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Project X Paris",
+   "prize": "1 dotation de 10000 euros en numéraire",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 10000
+  },
+  "jeuconcoursbiz:485526": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Enes",
+   "prize": "1 téléviseur Mini LED 65 pouces",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 500
+  },
+  "jeuconcoursbiz:486263": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Paris Basketball",
+   "prize": "23 décembre : 1 bon de paris \"Winamax\" de 1000 euros",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 1000
+  },
+  "jeuconcoursbiz:486970": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "AMD",
+   "prize": "1 PC portable gaming Asus Z13 Flow",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 700
+  },
+  "jeuconcoursbiz:486991": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Campaillette",
+   "prize": "1 appareil photo instax Mini 11 avec 1 recharge de 10 photos",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 600
+  },
+  "jeuconcoursbiz:487276": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "La Residence",
+   "prize": "1 console Nintendo Switch 2",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 470
+  },
+  "jeuconcoursbiz:487548": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "Son-Vidéo",
+   "prize": "1 téléviseur Philips Ambilight 65 pouces",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
+  },
+  "ledemondujeu:368296": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "joy-pepsico.eu",
+   "prize": ": 1 virement de 1000€, des bons de réduction de 30 centimes",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1000
+  },
+  "ledemondujeu:381644": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "freegun.com",
+   "prize": "1 moto KTM 390 SMC R 2025 (6749€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 6749
+  },
+  "ledemondujeu:384030": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "hager.com",
+   "prize": "1 iPhone 17",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 800
+  },
+  "ledemondujeu:384032": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "speedyjeu.fr",
+   "prize": "1 iPhone 16 (800€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 800
+  },
+  "ledemondujeu:384304": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "ideesbox.com",
+   "prize": "Le 6/12 : 1 appareil photo étanche Kodak (215€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 215
+  },
+  "ledemondujeu:384305": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "infinity-area.com",
+   "prize": "Le 11/12 : 1 jeu Farming Simulator 25 sur PS5",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 450
+  },
+  "ledemondujeu:384368": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "groupechopard.com",
+   "prize": "1 double kit de communication moto Pack Duo (230€)",
+   "reason": "erreur: Error: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.ledemondujeu.com/toconc.php?c=384368\nCall log:\n  - navigating to \"",
+   "status": "failed",
+   "value": 230
+  },
+  "ledemondujeu:384382": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "bmstores.fr",
+   "prize": "Le 23/12 : 1 lot moto",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 3000
+  },
+  "ledemondujeu:384387": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "but.fr",
+   "prize": "1 TV QLED 55 pouces (500€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
+  },
+  "ledemondujeu:384404": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "centr-auto-plaine.fr",
+   "prize": "Le 1/12 : 1 TV 40 pouces Continental Edison (170€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 170
+  },
+  "ledemondujeu:384444": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "voyagespirates.fr",
+   "prize": "1 appareil photo OM System PEN + 1 objectif (1099€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 1099
+  },
+  "ledemondujeu:384446": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "illicado.com",
+   "prize": "1 carte cadeau Illicado de 1000€",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1000
+  },
+  "ledemondujeu:384473": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "sncf-connect.com",
+   "prize": "15 week-ends de location de voiture Avis (300€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 300
+  },
+  "ledemondujeu:384483": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "ici.fr",
+   "prize": "Le 24/12 : 1 téléviseur 100 cm",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 500
+  },
+  "ledemondujeu:384533": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "wunderlich.de",
+   "prize": "Le 01/12 : 5 vestes de moto hybrides Wunderlich PureRide",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 3000
+  },
+  "ledemondujeu:384603": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "umusic.com",
+   "prize": "1 iPhone 16",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 800
+  },
+  "ledemondujeu:384654": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "poitiers.aushopping.com",
+   "prize": "1 iPhone 18 Pro 256 Go (1479€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1479
+  },
+  "ledemondujeu:384667": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "corsica-ferries.fr",
+   "prize": "1 traversée A/R pour 2 avec voiture et cabine Corsica Linea",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 15000
+  },
+  "ledemondujeu:384676": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "projectxparis.com",
+   "prize": "1 virement de 10000€",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 10000
+  },
+  "ledemondujeu:384699": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "intersport.fr",
+   "prize": "Le 6/12 : 1 cible de fléchettes connectée Granboard (280€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 280
+  },
+  "ledemondujeu:384713": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "enes.fr",
+   "prize": "Le 24/12 : 1 TV Mini LED 65 pouces",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 500
+  },
+  "ledemondujeu:385131": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "smyrilline.com",
+   "prize": "1 voyage de 3 nuits pour 2 personnes aux Îles Féroé au départ du Danemark avec la traversée en Ferry avec ou sans voiture",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 15000
+  },
+  "ledemondujeu:385208": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "parisbasketball.com",
+   "prize": "Le 15/12 : 1 location de voiture Europcar de 3 jours (411€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 411
+  },
+  "ledemondujeu:385824": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "laresidencedeveloppement.fr",
+   "prize": "1 console Nintendo Switch 2 (449€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 449
+  },
+  "ledemondujeu:385856": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "leprogres.fr",
+   "prize": "1 iPhone 17 (879€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 879
+  },
+  "ledemondujeu:386183": {
+   "count": 0,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "organizer": "legrand-jeu.fr",
+   "prize": "4 caméras intérieures Bticino Advance Pro (296€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 296
+  }
+ },
+ "wins": []
+}
