@@ -2,6 +2,15 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-16 – Premier passage à blanc (GitHub Actions)
+
+Résultat : 1 558 concours collectés (Le Démon du Jeu 1 340, Jeu-concours.biz 218), 58 retenus, 10 formulaires remplis correctement (Fnac, Cdiscount, Maison et Domotique, Fromagerie Milleret…), 25 ignorés pour captcha, 20 « aucun formulaire trouvé », 1 erreur de redirection. Les deux annuaires répondent bien depuis les serveurs GitHub.
+
+Corrections :
+- Filtre trop large : des lots « voiture » passaient alors qu'il s'agissait de traversées en ferry ou de locations Avis. Une exclusion (voyage, location…) l'emporte maintenant toujours, et « moto / voiture » ne compte que pour un véhicule à gagner (« 1 moto », « une voiture »), pas un kit ou une veste moto.
+- Exclus aussi : bons de réduction (IKEA 2000 € « sur un achat »), paris sportifs (Winamax), jeux vidéo « sur PS5 » (ce n'est pas la console), lots « surprise ».
+- Bouton d'entrée : « Jouez ! », « Tentez », « Commencez », « Accéder au jeu » sont maintenant reconnus (ex. Speedy).
+
 ## 2026-12-16 – Passage de Gmail à GMX
 
 - Google bloquait la création du Gmail : la boîte dédiée devient une adresse GMX.fr.

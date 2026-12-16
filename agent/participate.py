@@ -22,8 +22,8 @@ from .config import Identity
 LOG = log.get()
 SCAN_JS = (Path(__file__).parent / "form_scan.js").read_text(encoding="utf-8")
 
-ENTRY_BUTTON = re.compile(r"(je )?particip|jouer|je joue|tenter ma chance|tentez votre chance|commencer|"
-                          r"c.est parti|j.en profite|start|play", re.I)
+ENTRY_BUTTON = re.compile(r"particip|\bjou(er|ez|e)\b|\bje joue|\btente|\bcommenc|c.est parti|j.en profite|"
+                          r"\bgo\b|\bstart|\bplay|d[ée]couvrir le jeu|acc[ée]der au jeu|\bj.y vais", re.I)
 SUCCESS = re.compile(r"merci|participation (a bien été |est )?(enregistr|valid|prise en compte)|bonne chance|"
                      r"vous (êtes|etes) inscrit|inscription (est )?(confirm|valid)|consultez votre (boîte|boite)|"
                      r"e-?mail de confirmation|perdu|dommage|pas gagn|retentez|à demain|a demain|"
