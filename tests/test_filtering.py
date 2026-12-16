@@ -1,0 +1,44 @@
+from datetime import date
+
+from agent.filtering import evaluate, stated_value, categorize
+from agent.models import Contest
+
+
+def mk(prizes, principle="Laissez vos coordonnées", tags=("Tirage au sort",), conditions="Résider en France",
+       organizer="boulanger.com", comments=5):
+    return Contest("t", "1", organizer, "https://x", list(prizes), principle, conditions,
+                   date(2030, 1, 1), list(tags), comments)
+
+
+def test_values():
+    assert stated_value("1 iPhone 16 Pro (1229€)") == 1229
+    assert stated_value("Des virements de 1 000 €") == 1000
+    assert stated_value("1 PS5") is None
+
+
+def test_categories():
+    assert categorize("1 chèque de 500€") == "argent"
+    assert categorize("1 carte cadeau Amazon de 200€") == "carte cadeau"
+    assert categorize("1 carte cadeau Jardiland de 200€") == ""
+    assert categorize("1 PlayStation 5") == "high-tech"
+    assert categorize("1 Peugeot 208") == "gros lot"
+
+
+def test_keep_money_and_tech():
+    assert evaluate(mk(["1 chèque de 1500€"])).category == "argent"
+    v = evaluate(mk(["1 PlayStation 5 Slim", "50 bons d'achat de 10€"]))
+    assert v.keep and v.estimated and v.value == 450
+
+
+def test_exclusions():
+    assert not evaluate(mk(["1 séjour à l'île Maurice (6000€)"])).keep
+    assert not evaluate(mk(["1 couette + 2 oreillers (439€)"])).keep
+    assert not evaluate(mk(["10 places de cinéma (83€)"])).keep
+    assert not evaluate(mk(["1 MacBook Air (1300€)"], principle="Suivez 2 comptes", tags=["Instagram"])).keep
+    assert not evaluate(mk(["Des virements bancaires"], principle="Inscrivez-vous + répondez à des sondages")).keep
+    assert not evaluate(mk(["20 cartes cadeaux Airbnb de 1200€"])).keep
+    assert not evaluate(mk(["1 iPhone 16"], conditions="Jeu ouvert aux titulaires d'une carte Mastercard")).keep
+
+
+def test_no_estimate_when_not_serious():
+    assert not evaluate(mk(["1 iPhone 16"], organizer="inconnu", comments=0)).keep
