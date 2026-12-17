@@ -1,5 +1,11 @@
 {
- "domains": {},
+ "domains": {
+  "cdiscount.com": "2026-12-17",
+  "club.fromagerie-milleret.com": "2026-12-17",
+  "fromagerie-milleret.com": "2026-12-17",
+  "lp.mapa-assurances.fr": "2026-12-17",
+  "maison-et-domotique.com": "2026-12-17"
+ },
  "events": [
   {
    "date": "2026-12-16",
@@ -417,9 +423,87 @@
     "erreur: Error: Page.goto: net::ERR_TOO_MANY_REDIRE": 1,
     "test à blanc : formulaire rempli, non envoyé": 8
    }
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384694",
+   "kind": "failed",
+   "organizer": "fnac.com",
+   "reason": "résultat inconnu après envoi",
+   "time": "09:27"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384349",
+   "kind": "entered",
+   "organizer": "fromagerie-milleret.com",
+   "reason": "formulaire envoyé (confirmation non lue)",
+   "time": "09:27"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485504",
+   "kind": "failed",
+   "organizer": "Fnac",
+   "reason": "résultat inconnu après envoi",
+   "time": "09:27"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:468803",
+   "kind": "entered",
+   "organizer": "MAPA Santé",
+   "reason": "déjà participé",
+   "time": "09:28"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:385540",
+   "kind": "entered",
+   "organizer": "maison-et-domotique.com",
+   "reason": "participation confirmée",
+   "time": "09:30"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:386806",
+   "kind": "skipped",
+   "organizer": "ici.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "09:30"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:372372",
+   "kind": "entered",
+   "organizer": "cdiscount.com",
+   "reason": "participation confirmée",
+   "time": "09:30"
+  },
+  {
+   "date": "2026-12-17",
+   "duplicate": 2,
+   "entered": 4,
+   "failed": 2,
+   "kind": "run",
+   "skipped": 1,
+   "sources": {
+    "jeuconcoursbiz": 217,
+    "ledemondujeu": 1376
+   },
+   "time": "09:30",
+   "top_reasons": {
+    "aucun formulaire trouvé": 1,
+    "résultat inconnu après envoi": 2
+   }
   }
  ],
- "pages": {},
+ "pages": {
+  "cdiscount.com/corner/tous-nos-jeux/defi-declic/v-1413554-1413554.html": "2026-12-17",
+  "club.fromagerie-milleret.com/jeu": "2026-12-17",
+  "lp.mapa-assurances.fr/grand-jeu": "2026-12-17",
+  "maison-et-domotique.com/176651-concours-noel-gagnez-une-nuki-smart-lock-pro": "2026-12-17"
+ },
  "participations": {
   "jeuconcoursbiz:369828": {
    "count": 0,
@@ -450,6 +534,16 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 1000
+  },
+  "jeuconcoursbiz:468803": {
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "MAPA Santé",
+   "prize": "Tirage du 5 janvier : 1 téléviseur",
+   "reason": "déjà participé",
+   "status": "entered",
+   "value": 500
   },
   "jeuconcoursbiz:481515": {
    "count": 0,
@@ -601,6 +695,16 @@
    "status": "skipped",
    "value": 10000
   },
+  "jeuconcoursbiz:485504": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Fnac",
+   "prize": "1 smartphone Google Pixel 11 Pro 256 Go",
+   "reason": "résultat inconnu après envoi",
+   "status": "failed",
+   "value": 600
+  },
   "jeuconcoursbiz:485526": {
    "count": 0,
    "first": "2026-12-16",
@@ -671,6 +775,16 @@
    "status": "skipped",
    "value": 1000
   },
+  "ledemondujeu:372372": {
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "cdiscount.com",
+   "prize": "6 bons d'achat Cdiscount de 500€",
+   "reason": "participation confirmée",
+   "status": "entered",
+   "value": 500
+  },
   "ledemondujeu:381644": {
    "count": 0,
    "first": "2026-12-16",
@@ -720,6 +834,16 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 450
+  },
+  "ledemondujeu:384349": {
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "fromagerie-milleret.com",
+   "prize": "1 lot comportant 1 TV Philips QLED 50 pouces + 1 barre de son JBL (648€)",
+   "reason": "formulaire envoyé (confirmation non lue)",
+   "status": "entered",
+   "value": 648
   },
   "ledemondujeu:384368": {
    "count": 0,
@@ -851,6 +975,16 @@
    "status": "skipped",
    "value": 10000
   },
+  "ledemondujeu:384694": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "fnac.com",
+   "prize": "1 smartphone Google Pixel 11 Pro (1199€)",
+   "reason": "résultat inconnu après envoi",
+   "status": "failed",
+   "value": 1199
+  },
   "ledemondujeu:384699": {
    "count": 0,
    "first": "2026-12-16",
@@ -891,6 +1025,16 @@
    "status": "skipped",
    "value": 411
   },
+  "ledemondujeu:385540": {
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "maison-et-domotique.com",
+   "prize": "1 lot comportant 1 serrure connectée Nuki Smart Lock Pro + 1 clavier Keypad 2 NFC (459€)",
+   "reason": "participation confirmée",
+   "status": "entered",
+   "value": 459
+  },
   "ledemondujeu:385824": {
    "count": 0,
    "first": "2026-12-16",
@@ -920,6 +1064,16 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 296
+  },
+  "ledemondujeu:386806": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "ici.fr",
+   "prize": "1 lot comportant 1 télévision + 1 console Nintendo Switch",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 300
   }
  },
  "wins": []
