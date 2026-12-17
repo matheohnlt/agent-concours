@@ -37,7 +37,7 @@ TECH = [r"\biphone\b", r"\bsmartphones?\b", r"\bsamsung galaxy\b", r"\bgalaxy\b"
         r"\bbarre de son\b", r"\bmeta quest\b", r"\bcasque vr\b", r"\btrottinettes? electriques?\b",
         r"\bvelos? electriques?\b", r"\bvae\b", r"\bcarte graphique\b", r"\becran\b",
         r"\bconnectee?s?\b", r"\bcameras?\b", r"\bimprimante 3d\b", r"\bstation electrique\b", r"\bbatterie externe\b"]
-BIG = [r"\bvoitures?\b", r"\bvehicules?\b", r"\bautomobile\b", r"\bmotos?\b", r"\bscooters?\b",
+BIG = [r"\b(1|une?|\d+) (voitures?|vehicules?|automobiles?|motos?|scooters?)\b", r"\blot moto\b",
        r"\btesla\b", r"\bpeugeot \d{3,4}\b", r"\brenault\b", r"\bfiat 500\b", r"\bmini cooper\b"]
 
 EXCLUDE = [
@@ -57,6 +57,10 @@ EXCLUDE = [
     r"\bplaces? de cinema\b", r"\bplaces? de concert\b", r"\binvitations?\b", r"\bbebe\b", r"\bpoussette\b",
     r"\babonnements?\b", r"\bgoodies\b", r"\bentrees?\b", r"\bbillets?\b", r"\bpass\b",
     r"\bcoffrets?\b", r"\bpaniers? gourmands?\b", r"\bvins?\b", r"\bchampagne\b",
+    # vu au premier passage réel
+    r"\blocations?\b", r"\btraversees?\b", r"\bgetyourguide\b", r"\bbons? de reduction\b", r"\breduction\b",
+    r"\bremise\b", r"\bwinamax\b", r"\bbons? de paris\b", r"\bparis sportifs?\b", r"\bvestes?\b",
+    r"\bjeux? .{0,40}sur (ps5|ps4|xbox|switch|pc)\b", r"\bkit\b", r"\baccessoires?\b", r"\bsurprises?\b",
 ]
 
 # cartes cadeaux : seulement les grosses enseignes utiles en France
@@ -181,7 +185,7 @@ def evaluate(c: Contest) -> Verdict:
     serious = looks_serious(c)
     for line in c.prizes:
         t = norm(line)
-        if _any(EXCLUDE, t) and not _any(BIG, t):
+        if _any(EXCLUDE, t):
             continue
         cat = categorize(line)
         if not cat:

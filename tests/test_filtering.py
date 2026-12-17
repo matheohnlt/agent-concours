@@ -42,3 +42,14 @@ def test_exclusions():
 
 def test_no_estimate_when_not_serious():
     assert not evaluate(mk(["1 iPhone 16"], organizer="inconnu", comments=0)).keep
+
+
+def test_first_real_run_cases():
+    assert not evaluate(mk(["1 traversée A/R pour 2 avec voiture et cabine (900€)"])).keep
+    assert not evaluate(mk(["15 week-ends de location de voiture Avis (300€)"])).keep
+    assert not evaluate(mk(["5 bons de réduction Ikea de 2000 euros"])).keep
+    assert not evaluate(mk(["1 bon de paris Winamax de 1000 euros"])).keep
+    assert not evaluate(mk(["1 double kit de communication moto (230€)"])).keep
+    assert not evaluate(mk(["1 jeu Farming Simulator 25 sur PS5"])).keep
+    assert evaluate(mk(["1 moto KTM 390 (6749€)"])).category == "gros lot"
+    assert evaluate(mk(["1 virement de 10000€"])).category == "argent"
