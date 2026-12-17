@@ -2,8 +2,11 @@ name: Agent concours
 
 on:
   schedule:
-    - cron: "17 7 * * *"     # passage quotidien (8 h 17, heure de Paris en hiver)
-    - cron: "5 12,18 * * *"  # tri de la boîte mail l'après-midi et le soir
+    # GitHub retarde ou saute parfois les tâches planifiées : on prévoit 3 créneaux de passage.
+    # L'historique empêche de rejouer deux fois le même concours, donc les créneaux suivants
+    # ne font que rattraper ce qui a été manqué (et trier les mails).
+    - cron: "43 5,10,16 * * *"   # passages complets (6 h 43, 11 h 43, 17 h 43 à Paris en hiver)
+    - cron: "11 20 * * *"        # tri de la boîte mail le soir
   workflow_dispatch:
     inputs:
       command:
@@ -50,7 +53,7 @@ jobs:
           if [ "$EVENT" = "workflow_dispatch" ]; then
             case "$IN_COMMAND" in run|mail|summary|preview|test-alerte) c="$IN_COMMAND";; *) c="preview";; esac
             [ "$IN_DRY" = "true" ] && c="$c --dry-run"
-          elif [ "$SCHEDULE" = "17 7 * * *" ]; then c="run"; else c="mail"; fi
+          elif [ "$SCHEDULE" = "43 5,10,16 * * *" ]; then c="run"; else c="mail"; fi
           echo "args=$c" >> "$GITHUB_OUTPUT"
 
       - name: Lancer l'agent

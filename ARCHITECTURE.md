@@ -13,11 +13,11 @@ Il n'y a pas de serveur à toi. L'agent tourne sur **GitHub Actions**, le servic
 
 | Quand | Quoi |
 |---|---|
-| tous les jours à 07:17 UTC (8 h 17 à Paris en hiver, 9 h 17 en été) | passage complet : collecte, filtre, participations, puis tri des mails |
-| tous les jours à 12:05 et 18:05 UTC | tri de la boîte mail seul (confirmations et gains arrivent dans la journée) |
+| tous les jours à 05:43, 10:43 et 16:43 UTC (6 h 43, 11 h 43, 17 h 43 à Paris en hiver) | passage complet : collecte, filtre, participations, puis tri des mails. Le premier qui démarre fait le travail ; les suivants rattrapent seulement ce qui a été manqué |
+| tous les jours à 20:11 UTC | tri de la boîte mail seul |
 | à la main (onglet Actions → Run workflow) | `run`, `preview`, `mail`, `summary`, `test-alerte`, avec option « à blanc » |
 
-GitHub peut retarder un cron de quelques minutes quand ses serveurs sont chargés, ce n'est pas grave ici.
+GitHub retarde souvent les tâches planifiées de plusieurs heures, et en saute parfois (constaté le 17/12 : le passage du matin n'a jamais démarré). D'où les trois créneaux, à des minutes peu demandées.
 
 ## Le parcours d'un passage (`python -m agent.main run`)
 
