@@ -23,3 +23,8 @@ def test_quiz_allowed_with_answers():
     tv, _ = parse_listing(HTML)
     v = evaluate(tv)
     assert v.keep and v.value == 890
+
+
+def test_subsidiary_estimate():
+    from agent.sources.jeuconcoursbiz import _answers
+    assert _answers(["R1 : Anvers", "Estimation: +/- 8000 participants."]) == ["R1 : Anvers", "R2 : 8000"]
