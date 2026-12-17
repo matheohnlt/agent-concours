@@ -165,6 +165,7 @@ class Participant:
     def _play(self, page: Page, url: str, already=None) -> Result:
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
         _settle(page)
+        _wait_for_email_field(page)
         if already and already(page.url):
             return Result("duplicate", "déjà joué via un autre annuaire", page.url)
         _dismiss_cookies(page)
@@ -336,6 +337,21 @@ def _safe_check(loc, want: bool) -> None:
             loc.evaluate("(e, w) => { if (e.checked !== w) e.click(); }", want)
         except Exception:  # noqa: BLE001
             pass
+
+
+def _wait_for_email_field(page: Page, ms: int = 8000) -> None:
+    """Les formulaires chargés en JavaScript (React, iframes Qualifio/Kontest…) arrivent tard."""
+    sel = "input[type=email], input[name*=mail i], input[id*=mail i], input[placeholder*=mail i]"
+    try:
+        page.wait_for_selector(sel, timeout=ms, state="attached")
+        return
+    except PWTimeout:
+        pass
+    try:   # on fait défiler : certains formulaires ne se chargent qu'une fois visibles
+        page.mouse.wheel(0, 2500)
+        page.wait_for_timeout(1500)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _settle(page: Page, ms: int = 4000) -> None:

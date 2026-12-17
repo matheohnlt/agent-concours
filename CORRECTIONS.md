@@ -2,6 +2,17 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-17 – Plus de participations
+
+Bilan du premier vrai passage : 4 envoyées sur 9 à jouer. Sur 1 593 concours : 978 sur les réseaux sociaux (exclus volontairement), 363 sans lot pertinent ≥ 100 €, 182 jugés « impossibles à automatiser », 58 retenus, dont ~25 avec captcha.
+
+Corrections :
+- « Inscrivez-vous » n'est plus un motif d'exclusion (c'est souvent juste le formulaire). Les vraies créations de compte sont repérées sur la page (champ mot de passe). Les mots « photo » et « vidéo » n'excluent plus que les concours où il faut envoyer une photo ou une vidéo.
+- Nouvelle catégorie « revendable » : tout lot non exclu dont la valeur affichée est d'au moins 300 € (ex. guitare Fender à 4 254 €), conformément à « tout produit qui peut se revendre ». Il passe après l'argent, les gros lots, le high-tech et les cartes cadeaux.
+- Questions subsidiaires : l'estimation publiée par Jeu-concours.biz (« +/- 8000 participants ») sert de réponse.
+- Formulaires chargés tard en JavaScript : l'agent attend jusqu'à 8 s qu'un champ e-mail apparaisse, et fait défiler la page.
+- Exclus explicitement : « trouvez les 7 différences », « actions à réaliser / visiter des pages ».
+
 ## 2026-12-17 – Planification plus robuste
 
 - Constat : le passage planifié de 07:17 UTC n'a jamais démarré, et le tri de 18:05 est parti avec 3 h de retard. GitHub ne garantit pas l'heure des tâches planifiées.

@@ -53,3 +53,11 @@ def test_first_real_run_cases():
     assert not evaluate(mk(["1 jeu Farming Simulator 25 sur PS5"])).keep
     assert evaluate(mk(["1 moto KTM 390 (6749€)"])).category == "gros lot"
     assert evaluate(mk(["1 virement de 10000€"])).category == "argent"
+
+
+def test_resellable_big_lots():
+    v = evaluate(mk(["1 guitare American Professional Jaguar + 1 processeur valeur 4 254 €"]))
+    assert v.keep and v.category == "revendable"
+    assert not evaluate(mk(["1 fauteuil valeur 250 €"])).keep
+    assert not evaluate(mk(["1 séjour Center Parcs valeur 700 €"])).keep
+    assert evaluate(mk(["Inscrivez-vous : 1 chèque de 500€"], principle="Inscrivez-vous pour tenter votre chance")).keep

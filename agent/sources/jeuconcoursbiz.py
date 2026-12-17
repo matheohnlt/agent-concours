@@ -61,6 +61,16 @@ def _after(art: Tag, title_re: str) -> Tag | None:
     return None
 
 
+def _answers(lines: list[str]) -> list[str]:
+    """« R1 : Anvers », puis « Estimation: +/- 8000 participants » pour la question subsidiaire."""
+    out = [a for a in lines if re.match(r"R\d+\s*:", a)]
+    for a in lines:
+        m = re.match(r"Estimation\s*:?\s*(?:\+/-|environ|~)?\s*([\d  .]+)", a, re.I)
+        if m:
+            out.append("R%d : %s" % (len(out) + 1, re.sub(r"\D", "", m.group(1))))
+    return out
+
+
 def parse_listing(html: str) -> list[Contest]:
     soup = BeautifulSoup(html, "lxml")
     out = []
@@ -88,6 +98,6 @@ def parse_listing(html: str) -> list[Contest]:
             prizes=[l for l in _lines(_after(art, r"Cadeaux")) if not l.endswith(":")],
             principle=" ".join(_lines(_after(art, r"^Principe"))),
             conditions=" ".join(alerts), end_date=end, tags=tags, comments=comments,
-            answers=[a for a in answers if re.match(r"R\d+\s*:", a)],
+            answers=_answers(answers),
         ))
     return out

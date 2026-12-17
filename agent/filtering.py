@@ -89,10 +89,11 @@ ESTIMATES = [
 UNSUPPORTED_PRINCIPLE = [
     r"instagram", r"facebook", r"tiktok", r"twitter", r"\bx\.com\b", r"youtube", r"snapchat", r"linkedin",
     r"suivez", r"abonnez", r"aimez", r"likez", r"commentez", r"partagez", r"taguez", r"identifiez",
-    r"sondages?", r"enquetes?", r"panel", r"missions?", r"inscrivez-vous", r"creez (un|votre) compte",
+    r"sondages?", r"enquetes?", r"panel", r"missions?", r"creez (un|votre) compte",
     r"achat", r"achetez", r"ticket de caisse", r"preuve d.achat", r"code[- ]barre", r"code unique",
     r"carte (bancaire|mastercard|visa|de fidelite)", r"telecharge[rz] l.appli", r"application mobile",
-    r"photo", r"video", r"dessin", r"redigez", r"racontez", r"creation", r"envoyez",
+    r"envoyez (une|votre|vos) (photo|video|dessin)", r"\bphotos? de vous\b", r"dessin", r"redigez", r"racontez",
+    r"trouvez les \d+ differences", r"actions demandees", r"visiter des pages",
     r"sms", r"appel(ez)?", r"courrier", r"\bquiz\b", r"repondez", r"question", r"magasin", r"en boutique",
     r"parrain",
 ]
@@ -101,6 +102,10 @@ UNSUPPORTED_TAGS = ["instagram", "facebook", "tiktok", "twitter", "youtube", "sn
 UNSUPPORTED_CONDITIONS = [r"titulaires? d", r"clients?\b", r"adherents?", r"porteurs? de la carte",
                           r"abonnes?\b", r"membres?\b", r"residant (en|a) (belgique|suisse|luxembourg|monaco)"
                           r"(?! .*france)", r"reserve aux (moins|mineurs)", r"necessite", r"ligne .{0,25}active", r"sur presentation", r"\b(moins de 18|mineurs?)\b"]
+
+
+RESALE_MIN_EUR = 300   # au-delà, un lot non exclu vaut le coup même hors catégorie (il se revend)
+RANK = {"argent": 5, "gros lot": 4, "high-tech": 3, "carte cadeau": 2, "revendable": 1}
 
 
 @dataclass
@@ -188,22 +193,23 @@ def evaluate(c: Contest) -> Verdict:
         if _any(EXCLUDE, t):
             continue
         cat = categorize(line)
+        val, est = stated_value(line), False
+        if not cat and val is not None and val >= RESALE_MIN_EUR:
+            cat = "revendable"      # gros lot non exclu qui se revend bien (guitare à 4 000 €…)
         if not cat:
             continue
-        val, est = stated_value(line), False
         if val is None and serious:
             val, est = estimate_value(line), True
         if val is None or val < config.MIN_VALUE_EUR:
             continue
-        rank = {"argent": 4, "gros lot": 3, "high-tech": 2, "carte cadeau": 1}[cat]
         v = Verdict(True, "ok", val, line, est, cat)
-        if best is None or (rank, val) > ({"argent": 4, "gros lot": 3, "high-tech": 2,
-                                           "carte cadeau": 1}[best.category], best.value):
+        if best is None or (RANK[cat], val) > (RANK[best.category], best.value):
             best = v
     return best or Verdict(False, "aucun lot pertinent d'au moins 100 €")
 
 
 def score(v: Verdict) -> int:
     """Pour trier : argent d'abord, puis valeur."""
-    bonus = {"argent": 3000, "gros lot": 2000, "high-tech": 1000, "carte cadeau": 500}.get(v.category, 0)
+    bonus = {"argent": 3000, "gros lot": 2000, "high-tech": 1000, "carte cadeau": 500,
+             "revendable": 300}.get(v.category, 0)
     return bonus + min(v.value, 20000) // 10
