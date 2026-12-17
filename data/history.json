@@ -3,6 +3,8 @@
   "cdiscount.com": "2026-12-17",
   "club.fromagerie-milleret.com": "2026-12-17",
   "fromagerie-milleret.com": "2026-12-17",
+  "helium-connect.fr": "2026-12-17",
+  "lonelyplanet.fr": "2026-12-17",
   "lp.mapa-assurances.fr": "2026-12-17",
   "maison-et-domotique.com": "2026-12-17"
  },
@@ -496,11 +498,601 @@
     "aucun formulaire trouvé": 1,
     "résultat inconnu après envoi": 2
    }
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384366",
+   "kind": "skipped",
+   "organizer": "ouest-france.fr",
+   "reason": "captcha",
+   "time": "16:56"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:357986",
+   "kind": "failed",
+   "organizer": "joy-pepsico.eu",
+   "reason": "délai dépassé",
+   "time": "16:57"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:450107",
+   "kind": "failed",
+   "organizer": "Pepsi",
+   "reason": "délai dépassé",
+   "time": "16:57"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:484979",
+   "kind": "skipped",
+   "organizer": "Sandberg",
+   "reason": "captcha après envoi",
+   "time": "16:57"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:386147",
+   "kind": "skipped",
+   "organizer": "bike24.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "16:57"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:487551",
+   "kind": "skipped",
+   "organizer": "Bike24",
+   "reason": "aucun formulaire trouvé",
+   "time": "16:58"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384405",
+   "kind": "skipped",
+   "organizer": "geant-beaux-arts",
+   "reason": "aucun formulaire trouvé",
+   "time": "16:58"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384104",
+   "kind": "skipped",
+   "organizer": "auchan.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "16:58"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:484660",
+   "kind": "skipped",
+   "organizer": "Auchan",
+   "reason": "aucun formulaire trouvé",
+   "time": "16:58"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384423",
+   "kind": "skipped",
+   "organizer": "psg.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "16:59"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:487238",
+   "kind": "skipped",
+   "organizer": "Le Progrès",
+   "reason": "captcha",
+   "time": "16:59"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384274",
+   "kind": "skipped",
+   "organizer": "sandberg.fr",
+   "reason": "captcha après envoi",
+   "time": "16:59"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:488344",
+   "kind": "skipped",
+   "organizer": "Tourisme USA",
+   "reason": "captcha",
+   "time": "16:59"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:386688",
+   "kind": "skipped",
+   "organizer": "fender.com",
+   "reason": "captcha",
+   "time": "16:59"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:488345",
+   "kind": "skipped",
+   "organizer": "Fender",
+   "reason": "captcha",
+   "time": "16:59"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:484518",
+   "kind": "skipped",
+   "organizer": "Aéroport de Bordeaux",
+   "reason": "captcha",
+   "time": "17:00"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:488035",
+   "kind": "skipped",
+   "organizer": "Xandres",
+   "reason": "captcha",
+   "time": "17:00"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384716",
+   "kind": "skipped",
+   "organizer": "aldi.fr",
+   "reason": "captcha",
+   "time": "17:00"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384602",
+   "kind": "failed",
+   "organizer": "cuisines-aviva.com",
+   "reason": "délai dépassé",
+   "time": "17:00"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:486929",
+   "kind": "skipped",
+   "organizer": "Intrepid Travel",
+   "reason": "captcha",
+   "time": "17:00"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:385130",
+   "kind": "skipped",
+   "organizer": "milwaukeetool.eu",
+   "reason": "captcha",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:486135",
+   "kind": "skipped",
+   "organizer": "Milwaukee Tools",
+   "reason": "captcha",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384437",
+   "kind": "skipped",
+   "organizer": "asterix.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485204",
+   "kind": "skipped",
+   "organizer": "Astérix",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:378680",
+   "kind": "skipped",
+   "organizer": "century21-kadima.fr",
+   "reason": "option introuvable (ville)",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384355",
+   "kind": "skipped",
+   "organizer": "20minutes.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:383594",
+   "kind": "skipped",
+   "organizer": "normal.fr",
+   "reason": "captcha",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:484098",
+   "kind": "skipped",
+   "organizer": "Normal",
+   "reason": "captcha",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384369",
+   "kind": "skipped",
+   "organizer": "b-z-b.com",
+   "reason": "captcha",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:375563",
+   "kind": "skipped",
+   "organizer": "selectra.info",
+   "reason": "captcha",
+   "time": "17:01"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:488342",
+   "kind": "failed",
+   "organizer": "Snipes",
+   "reason": "résultat inconnu après envoi",
+   "time": "17:02"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:484994",
+   "kind": "failed",
+   "organizer": "Mr. Bricolage",
+   "reason": "résultat inconnu après envoi",
+   "time": "17:02"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384795",
+   "kind": "skipped",
+   "organizer": "culturevelo.com",
+   "reason": "captcha",
+   "time": "17:02"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:487991",
+   "kind": "skipped",
+   "organizer": "Tonies",
+   "reason": "captcha",
+   "time": "17:02"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:385537",
+   "kind": "failed",
+   "organizer": "omlet.fr",
+   "reason": "délai dépassé",
+   "time": "17:02"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:486806",
+   "kind": "failed",
+   "organizer": "Omlet",
+   "reason": "délai dépassé",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384250",
+   "kind": "skipped",
+   "organizer": "msteelconcept.fr",
+   "reason": "champ inconnu obligatoire (Code secret | code | msc-code | ••••••••)",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384350",
+   "kind": "failed",
+   "organizer": "mr-bricolage.fr",
+   "reason": "résultat inconnu après envoi",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:488062",
+   "kind": "skipped",
+   "organizer": "Canal FM",
+   "reason": "question à choix sans réponse connue (Oui | fieldreMRCQOy40 | fieldreMRCQOy40O)",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:474084",
+   "kind": "skipped",
+   "organizer": "Les Vignerons de Remoulins Fournès",
+   "reason": "captcha",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:382710",
+   "kind": "skipped",
+   "organizer": "sanex.fr",
+   "reason": "liste inconnue obligatoire (| additionalField26337 | additionalField)",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:482871",
+   "kind": "skipped",
+   "organizer": "Sanex",
+   "reason": "liste inconnue obligatoire (| additionalField26337 | additionalField)",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485220",
+   "kind": "skipped",
+   "organizer": "Futuroscope",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:03"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384665",
+   "kind": "skipped",
+   "organizer": "simone-perele.com",
+   "reason": "captcha",
+   "time": "17:04"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384509",
+   "kind": "skipped",
+   "organizer": "chullanka.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:04"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384668",
+   "kind": "skipped",
+   "organizer": "equipecycliste-groupama-fdj.fr",
+   "reason": "captcha",
+   "time": "17:04"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:386716",
+   "kind": "skipped",
+   "organizer": "maisonsdumonde.com",
+   "reason": "captcha",
+   "time": "17:04"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:381282",
+   "kind": "skipped",
+   "organizer": "empruntemontoutou.com",
+   "reason": "captcha",
+   "time": "17:04"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:379242",
+   "kind": "skipped",
+   "organizer": "cdiscount.com",
+   "reason": "captcha",
+   "time": "17:05"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384459",
+   "kind": "skipped",
+   "organizer": "laredoute.fr",
+   "reason": "captcha",
+   "time": "17:05"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:462651",
+   "kind": "skipped",
+   "organizer": "Autosur",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:05"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485217",
+   "kind": "skipped",
+   "organizer": "La Redoute",
+   "reason": "captcha",
+   "time": "17:05"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485341",
+   "kind": "failed",
+   "organizer": "Cuisines AvivA",
+   "reason": "résultat inconnu après envoi",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384372",
+   "kind": "skipped",
+   "organizer": "macif.fr",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384385",
+   "kind": "skipped",
+   "organizer": "copmed.fr",
+   "reason": "captcha",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:385849",
+   "kind": "skipped",
+   "organizer": "aubert.com",
+   "reason": "captcha",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485358",
+   "kind": "skipped",
+   "organizer": "Epeda",
+   "reason": "captcha",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:484316",
+   "kind": "skipped",
+   "organizer": "La Halle",
+   "reason": "captcha",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:382790",
+   "kind": "failed",
+   "organizer": "nespresso.com",
+   "reason": "erreur: Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.ledemondujeu.com/toconc.php?c=382790\nCall log:\n  - navigating to",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384358",
+   "kind": "skipped",
+   "organizer": "tupperware-eu.com",
+   "reason": "captcha",
+   "time": "17:06"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485470",
+   "kind": "skipped",
+   "organizer": "Gas Bijoux",
+   "reason": "captcha",
+   "time": "17:07"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485005",
+   "kind": "skipped",
+   "organizer": "Tupperware",
+   "reason": "captcha",
+   "time": "17:07"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384515",
+   "kind": "failed",
+   "organizer": "lesinrocks.com",
+   "reason": "résultat inconnu après envoi",
+   "time": "17:07"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384718",
+   "kind": "skipped",
+   "organizer": "monoprix.fr",
+   "reason": "captcha",
+   "time": "17:07"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:482869",
+   "kind": "entered",
+   "organizer": "Lonely Planet",
+   "reason": "participation confirmée",
+   "time": "17:07"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "jeuconcoursbiz:485529",
+   "kind": "skipped",
+   "organizer": "Monoprix",
+   "reason": "captcha",
+   "time": "17:07"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:378986",
+   "kind": "skipped",
+   "organizer": "lecomptoirdemathilde.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:08"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:385080",
+   "kind": "skipped",
+   "organizer": "hammam-lescentciels.com",
+   "reason": "captcha",
+   "time": "17:08"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384487",
+   "kind": "skipped",
+   "organizer": "fulli.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:08"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:385244",
+   "kind": "entered",
+   "organizer": "helium-connect.fr",
+   "reason": "participation confirmée",
+   "time": "17:08"
+  },
+  {
+   "date": "2026-12-17",
+   "key": "ledemondujeu:384454",
+   "kind": "skipped",
+   "organizer": "futuroscope.com",
+   "reason": "aucun formulaire trouvé",
+   "time": "17:08"
+  },
+  {
+   "date": "2026-12-17",
+   "duplicate": 3,
+   "entered": 2,
+   "failed": 11,
+   "kind": "run",
+   "skipped": 58,
+   "sources": {
+    "jeuconcoursbiz": 217,
+    "ledemondujeu": 1375
+   },
+   "time": "17:08",
+   "top_reasons": {
+    "aucun formulaire trouvé": 16,
+    "captcha": 35,
+    "captcha après envoi": 2,
+    "délai dépassé": 5,
+    "résultat inconnu après envoi": 5
+   }
   }
  ],
  "pages": {
   "cdiscount.com/corner/tous-nos-jeux/defi-declic/v-1413554-1413554.html": "2026-12-17",
   "club.fromagerie-milleret.com/jeu": "2026-12-17",
+  "helium-connect.fr/nh_qualif/forms/6b05bb645d9715918ce4b6ce/confirm": "2026-12-17",
+  "lonelyplanet.fr/jeu-concours-de-noel-de-lonely-planet": "2026-12-17",
   "lp.mapa-assurances.fr/grand-jeu": "2026-12-17",
   "maison-et-domotique.com/176651-concours-noel-gagnez-une-nuki-smart-lock-pro": "2026-12-17"
  },
@@ -515,6 +1107,16 @@
    "status": "skipped",
    "value": 500
   },
+  "jeuconcoursbiz:450107": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Pepsi",
+   "prize": "51 virements bancaires de 1000 euros",
+   "reason": "délai dépassé",
+   "status": "failed",
+   "value": 1000
+  },
   "jeuconcoursbiz:454303": {
    "count": 0,
    "first": "2026-12-16",
@@ -524,6 +1126,16 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 1200
+  },
+  "jeuconcoursbiz:462651": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Autosur",
+   "prize": "valeur 500 €",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 500
   },
   "jeuconcoursbiz:463862": {
    "count": 0,
@@ -545,6 +1157,16 @@
    "status": "entered",
    "value": 500
   },
+  "jeuconcoursbiz:474084": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Les Vignerons de Remoulins Fournès",
+   "prize": "valeur 745 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 745
+  },
   "jeuconcoursbiz:481515": {
    "count": 0,
    "first": "2026-12-16",
@@ -555,6 +1177,26 @@
    "status": "skipped",
    "value": 3000
   },
+  "jeuconcoursbiz:482869": {
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Lonely Planet",
+   "prize": "valeur 351 €",
+   "reason": "participation confirmée",
+   "status": "entered",
+   "value": 351
+  },
+  "jeuconcoursbiz:482871": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Sanex",
+   "prize": "valeur 650 €",
+   "reason": "liste inconnue obligatoire (| additionalField26337 | additionalField)",
+   "status": "skipped",
+   "value": 650
+  },
   "jeuconcoursbiz:484061": {
    "count": 0,
    "first": "2026-12-16",
@@ -564,6 +1206,56 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 1200
+  },
+  "jeuconcoursbiz:484098": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Normal",
+   "prize": "1 carte cadeau \"Normal\" de 1234 euros",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1234
+  },
+  "jeuconcoursbiz:484316": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "La Halle",
+   "prize": "valeur 422 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 422
+  },
+  "jeuconcoursbiz:484518": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Aéroport de Bordeaux",
+   "prize": "valeur 3 650 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 3650
+  },
+  "jeuconcoursbiz:484660": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Auchan",
+   "prize": "1 MacBook Air",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 1100
+  },
+  "jeuconcoursbiz:484979": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Sandberg",
+   "prize": "04 décembre : 1 booster de batterie pour voiture avec fonction batterie externe",
+   "reason": "captcha après envoi",
+   "status": "skipped",
+   "value": 15000
   },
   "jeuconcoursbiz:484980": {
    "count": 0,
@@ -584,6 +1276,26 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 600
+  },
+  "jeuconcoursbiz:484994": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Mr. Bricolage",
+   "prize": "valeur 1 199 €",
+   "reason": "résultat inconnu après envoi",
+   "status": "failed",
+   "value": 1199
+  },
+  "jeuconcoursbiz:485005": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Tupperware",
+   "prize": "valeur 390 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 390
   },
   "jeuconcoursbiz:485126": {
    "count": 0,
@@ -615,6 +1327,16 @@
    "status": "skipped",
    "value": 1000
   },
+  "jeuconcoursbiz:485204": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Astérix",
+   "prize": "valeur 2 000 €",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 2000
+  },
   "jeuconcoursbiz:485208": {
    "count": 0,
    "first": "2026-12-16",
@@ -634,6 +1356,26 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 1000
+  },
+  "jeuconcoursbiz:485217": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "La Redoute",
+   "prize": "1 carte cadeau \"La Redoute\" de 500 euros",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
+  },
+  "jeuconcoursbiz:485220": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Futuroscope",
+   "prize": "valeur 650 €",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 650
   },
   "jeuconcoursbiz:485241": {
    "count": 0,
@@ -665,6 +1407,16 @@
    "status": "skipped",
    "value": 30000
   },
+  "jeuconcoursbiz:485341": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Cuisines AvivA",
+   "prize": "valeur 505 €",
+   "reason": "résultat inconnu après envoi",
+   "status": "failed",
+   "value": 505
+  },
   "jeuconcoursbiz:485344": {
    "count": 0,
    "first": "2026-12-16",
@@ -675,6 +1427,16 @@
    "status": "skipped",
    "value": 800
   },
+  "jeuconcoursbiz:485358": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Epeda",
+   "prize": "valeur 439 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 439
+  },
   "jeuconcoursbiz:485438": {
    "count": 0,
    "first": "2026-12-16",
@@ -684,6 +1446,16 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 1100
+  },
+  "jeuconcoursbiz:485470": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Gas Bijoux",
+   "prize": "valeur 395 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 395
   },
   "jeuconcoursbiz:485471": {
    "count": 0,
@@ -715,6 +1487,26 @@
    "status": "skipped",
    "value": 500
   },
+  "jeuconcoursbiz:485529": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Monoprix",
+   "prize": "valeur 350 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 350
+  },
+  "jeuconcoursbiz:486135": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Milwaukee Tools",
+   "prize": "valeur 2 015 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 2015
+  },
   "jeuconcoursbiz:486263": {
    "count": 0,
    "first": "2026-12-16",
@@ -724,6 +1516,26 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 1000
+  },
+  "jeuconcoursbiz:486806": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Omlet",
+   "prize": "1 bon d'achat \"Omlet\" de 1000 euros à dépenser en enclos à chat, arbres à chat et griffoirs lumineux",
+   "reason": "délai dépassé",
+   "status": "failed",
+   "value": 1000
+  },
+  "jeuconcoursbiz:486929": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Intrepid Travel",
+   "prize": "valeur 2 299 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 2299
   },
   "jeuconcoursbiz:486970": {
    "count": 0,
@@ -745,6 +1557,16 @@
    "status": "skipped",
    "value": 600
   },
+  "jeuconcoursbiz:487238": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Le Progrès",
+   "prize": "1 iPhone 17",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 800
+  },
   "jeuconcoursbiz:487276": {
    "count": 0,
    "first": "2026-12-16",
@@ -764,6 +1586,86 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 500
+  },
+  "jeuconcoursbiz:487551": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Bike24",
+   "prize": "valeur 14 000 €",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 14000
+  },
+  "jeuconcoursbiz:487991": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Tonies",
+   "prize": "valeur 1 051 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1051
+  },
+  "jeuconcoursbiz:488035": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Xandres",
+   "prize": "valeur 3 000 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 3000
+  },
+  "jeuconcoursbiz:488062": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Canal FM",
+   "prize": "valeur 800 €",
+   "reason": "question à choix sans réponse connue (Oui | fieldreMRCQOy40 | fieldreMRCQOy40O)",
+   "status": "skipped",
+   "value": 800
+  },
+  "jeuconcoursbiz:488342": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Snipes",
+   "prize": "valeur 1 200 €",
+   "reason": "résultat inconnu après envoi",
+   "status": "failed",
+   "value": 1200
+  },
+  "jeuconcoursbiz:488344": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Tourisme USA",
+   "prize": "valeur 5 000 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 5000
+  },
+  "jeuconcoursbiz:488345": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "Fender",
+   "prize": "valeur 4 254 €",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 4254
+  },
+  "ledemondujeu:357986": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "joy-pepsico.eu",
+   "prize": "51 virements bancaires de 1000€",
+   "reason": "délai dépassé",
+   "status": "failed",
+   "value": 1000
   },
   "ledemondujeu:368296": {
    "count": 0,
@@ -785,6 +1687,56 @@
    "status": "entered",
    "value": 500
   },
+  "ledemondujeu:375563": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "selectra.info",
+   "prize": "1 an de facture d'énergie (électricité et/ou gaz) remboursée dans la limite de 1200€",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1200
+  },
+  "ledemondujeu:378680": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "century21-kadima.fr",
+   "prize": "1 remboursement de votre taxe foncière dans la limite de 1500€",
+   "reason": "option introuvable (ville)",
+   "status": "skipped",
+   "value": 1500
+  },
+  "ledemondujeu:378986": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "lecomptoirdemathilde.com",
+   "prize": "1 lot comportant 12 pots de pâte à tartiner + 1 bon d'achat Le Comptoir de Mathilde de 250€ (346€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 346
+  },
+  "ledemondujeu:379242": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "cdiscount.com",
+   "prize": "6 bon d'achat de 500€",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
+  },
+  "ledemondujeu:381282": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "empruntemontoutou.com",
+   "prize": "1 bon d'achat Purina de 500€ (alimentation pour les animaux de compagnie)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
+  },
   "ledemondujeu:381644": {
    "count": 0,
    "first": "2026-12-16",
@@ -794,6 +1746,36 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 6749
+  },
+  "ledemondujeu:382710": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "sanex.fr",
+   "prize": "1 lot comportant 1 ensemble de peignoirs et serviettes + 26 produits d’hygiène Sanex (650€)",
+   "reason": "liste inconnue obligatoire (| additionalField26337 | additionalField)",
+   "status": "skipped",
+   "value": 650
+  },
+  "ledemondujeu:382790": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "nespresso.com",
+   "prize": "5 lots comportant 1 machine à café + 3 étuis de capsules + 1 tasse + 1 ornement en cristal Nespresso x Swarovski (392€)",
+   "reason": "erreur: Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.ledemondujeu.com/toconc.php?c=382790\nCall log:\n  - navigating to",
+   "status": "failed",
+   "value": 392
+  },
+  "ledemondujeu:383594": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "normal.fr",
+   "prize": "1 carte cadeau Normal de 1234€",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1234
   },
   "ledemondujeu:384030": {
    "count": 0,
@@ -814,6 +1796,36 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 800
+  },
+  "ledemondujeu:384104": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "auchan.fr",
+   "prize": "1 iPhone 18 (1479€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 1479
+  },
+  "ledemondujeu:384250": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "msteelconcept.fr",
+   "prize": "1 brasero Pyra Servante Corten (990€)",
+   "reason": "champ inconnu obligatoire (Code secret | code | msc-code | ••••••••)",
+   "status": "skipped",
+   "value": 990
+  },
+  "ledemondujeu:384274": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "sandberg.fr",
+   "prize": "Le 24/12 : 1 batterie externe de survie 9 en 1 Sandberg (516€)",
+   "reason": "captcha après envoi",
+   "status": "skipped",
+   "value": 516
   },
   "ledemondujeu:384304": {
    "count": 0,
@@ -845,6 +1857,46 @@
    "status": "entered",
    "value": 648
   },
+  "ledemondujeu:384350": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "mr-bricolage.fr",
+   "prize": "3 machines à café avec broyeur Smeg (849€)",
+   "reason": "résultat inconnu après envoi",
+   "status": "failed",
+   "value": 849
+  },
+  "ledemondujeu:384355": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "20minutes.fr",
+   "prize": "Le 01/12 : 1 robot tondeuse Luba mini 2 AWD (1399€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 1399
+  },
+  "ledemondujeu:384358": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "tupperware-eu.com",
+   "prize": "Le 1/12 : 5 faitouts Cottage Tupperware (390€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 390
+  },
+  "ledemondujeu:384366": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "ouest-france.fr",
+   "prize": "1 chèque cadeau (1000€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1000
+  },
   "ledemondujeu:384368": {
    "count": 0,
    "first": "2026-12-16",
@@ -855,6 +1907,26 @@
    "status": "failed",
    "value": 230
   },
+  "ledemondujeu:384369": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "b-z-b.com",
+   "prize": "1 an de shopping BZB en 12 cartes cadeaux de 100€ (1200€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1200
+  },
+  "ledemondujeu:384372": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "macif.fr",
+   "prize": "Du 7/12 au 13/12 : 2 gilets airbag Roadsafe Allshot (499€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 499
+  },
   "ledemondujeu:384382": {
    "count": 0,
    "first": "2026-12-16",
@@ -864,6 +1936,16 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 3000
+  },
+  "ledemondujeu:384385": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "copmed.fr",
+   "prize": "1 lot comportant 1 masque LED Nooance + 1 cure de collagène de 3 mois (473€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 473
   },
   "ledemondujeu:384387": {
    "count": 0,
@@ -885,6 +1967,36 @@
    "status": "skipped",
    "value": 170
   },
+  "ledemondujeu:384405": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "geant-beaux-arts",
+   "prize": "150 lots de matériel créatifs pour une valeur totale de 10000€",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 10000
+  },
+  "ledemondujeu:384423": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "psg.fr",
+   "prize": "Le 23/12 : 1 Google Pixel 11 Pro (1000€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 1000
+  },
+  "ledemondujeu:384437": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "asterix.com",
+   "prize": "1 hotte du Père Noël gaulois remplie de cadeaux Astérix (2000€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 2000
+  },
   "ledemondujeu:384444": {
    "count": 0,
    "first": "2026-12-16",
@@ -904,6 +2016,26 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 1000
+  },
+  "ledemondujeu:384454": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "futuroscope.com",
+   "prize": "Le 22/12 : 1 bon d'achat Macabane de 300€",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 300
+  },
+  "ledemondujeu:384459": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "laredoute.fr",
+   "prize": "1 carte cadeau La Redoute de 500€",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
   },
   "ledemondujeu:384473": {
    "count": 0,
@@ -925,6 +2057,36 @@
    "status": "skipped",
    "value": 500
   },
+  "ledemondujeu:384487": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "fulli.com",
+   "prize": "2 forfaits de ski Évasion Mont-Blanc (325€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 325
+  },
+  "ledemondujeu:384509": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "chullanka.com",
+   "prize": "1 équipement de ski Blizzard Canva 100 (600€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 600
+  },
+  "ledemondujeu:384515": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "lesinrocks.com",
+   "prize": "1 tirage d'art signé Aryo Toh Djojo, Galerie Perrotin (360€)",
+   "reason": "résultat inconnu après envoi",
+   "status": "failed",
+   "value": 360
+  },
   "ledemondujeu:384533": {
    "count": 0,
    "first": "2026-12-16",
@@ -934,6 +2096,16 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 3000
+  },
+  "ledemondujeu:384602": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "cuisines-aviva.com",
+   "prize": "Le 14 janvier 2027 : 1 cuisine équipée Cuisines AvivA (2499€)",
+   "reason": "délai dépassé",
+   "status": "failed",
+   "value": 2499
   },
   "ledemondujeu:384603": {
    "count": 0,
@@ -955,6 +2127,16 @@
    "status": "skipped",
    "value": 1479
   },
+  "ledemondujeu:384665": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "simone-perele.com",
+   "prize": "1 bon d'achat Simone Pérèle de 600€ (lingerie)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 600
+  },
   "ledemondujeu:384667": {
    "count": 0,
    "first": "2026-12-16",
@@ -964,6 +2146,16 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 15000
+  },
+  "ledemondujeu:384668": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "equipecycliste-groupama-fdj.fr",
+   "prize": "Le 24/12 : 1 home trainer Elite Rivo (550€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 550
   },
   "ledemondujeu:384676": {
    "count": 0,
@@ -1005,6 +2197,56 @@
    "status": "skipped",
    "value": 500
   },
+  "ledemondujeu:384716": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "aldi.fr",
+   "prize": "1 lot de cartes cadeaux Aldi de 2500€ (1 an de courses)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 2500
+  },
+  "ledemondujeu:384718": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "monoprix.fr",
+   "prize": "1 masque LED Shark CryoGlow (350€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 350
+  },
+  "ledemondujeu:384795": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "culturevelo.com",
+   "prize": "1 VTT Trek Marlin 7 (1179€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 1179
+  },
+  "ledemondujeu:385080": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "hammam-lescentciels.com",
+   "prize": "6 lots de 2 rituels Volupté au hammam Les Cent Ciels (330 à 340€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 340
+  },
+  "ledemondujeu:385130": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "milwaukeetool.eu",
+   "prize": "1 pack de 4 outils Milwaukee M18 Fuel avec 3 batteries, chargeur et trolley Packout (2015€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 2015
+  },
   "ledemondujeu:385131": {
    "count": 0,
    "first": "2026-12-16",
@@ -1024,6 +2266,26 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 411
+  },
+  "ledemondujeu:385244": {
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "helium-connect.fr",
+   "prize": "1 carte cadeau Gîtes de France Ardèche de 300€",
+   "reason": "participation confirmée",
+   "status": "entered",
+   "value": 300
+  },
+  "ledemondujeu:385537": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "omlet.fr",
+   "prize": "1 bon d’achat Omlet de 1000€ à dépenser en enclos à chat, arbres à chat et griffoirs lumineux",
+   "reason": "délai dépassé",
+   "status": "failed",
+   "value": 1000
   },
   "ledemondujeu:385540": {
    "count": 1,
@@ -1045,6 +2307,16 @@
    "status": "skipped",
    "value": 449
   },
+  "ledemondujeu:385849": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "aubert.com",
+   "prize": "3 lots comportant 10 jouets d'éveil Vtech + 4 peluches et jouets Doudou&cie + 3 peluches Histoire d'Ours (457€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 457
+  },
   "ledemondujeu:385856": {
    "count": 0,
    "first": "2026-12-16",
@@ -1055,6 +2327,16 @@
    "status": "skipped",
    "value": 879
   },
+  "ledemondujeu:386147": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "bike24.fr",
+   "prize": "1 vélo de triathlon Merida Time Warp (14000€)",
+   "reason": "aucun formulaire trouvé",
+   "status": "skipped",
+   "value": 14000
+  },
   "ledemondujeu:386183": {
    "count": 0,
    "first": "2026-12-16",
@@ -1064,6 +2346,26 @@
    "reason": "captcha",
    "status": "skipped",
    "value": 296
+  },
+  "ledemondujeu:386688": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "fender.com",
+   "prize": "1 lot comportant 1 guitare American Professional Jaguar en finition Oxblood + des accesssoires (4255€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 4255
+  },
+  "ledemondujeu:386716": {
+   "count": 0,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "organizer": "maisonsdumonde.com",
+   "prize": "Chaque semaine : 1 carte cadeau Maisons du Monde de 500€ (décoration et mobilier)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 500
   },
   "ledemondujeu:386806": {
    "count": 0,
