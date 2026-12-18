@@ -2,6 +2,11 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-18 – Dépôt public : plus de temps de jeu
+
+- Mathéo a choisi de rendre le dépôt public (minutes GitHub illimitées). Vérifié avant : aucun secret ni donnée personnelle dans le code ni dans l'historique git (adresses d'exemple seulement ; identité, mail et mots de passe sont des secrets GitHub, qui restent cachés).
+- Le workflow lit lui-même si le dépôt est public : public = 100 min de jeu à chaque créneau (job limité à 120 min) ; privé = 40 min puis 10 min de rattrapage, comme avant. Rien à changer à la main si le dépôt repasse en privé.
+
 ## 2026-12-18 (nuit) – Participer au maximum
 
 Demande de Mathéo : « dès qu'il y a un lot à plus de 100 €, on y va, dans chaque pays ».
