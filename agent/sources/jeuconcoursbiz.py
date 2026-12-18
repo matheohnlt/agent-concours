@@ -38,7 +38,7 @@ PAGES = [
 ]
 NEW_DAYS_BACK = 21
 CLOSING_DAYS_AHEAD = 60
-MAX_PAGES_PER_LISTING = 15
+MAX_PAGES_PER_LISTING = 8
 LOG = log.get()
 
 
@@ -74,8 +74,9 @@ def fetch(session: requests.Session | None = None, pages: list[str] | None = Non
                 found[c.key] = c
             time.sleep(0.7)
             nxt = next_page(r.text, url)
-            if not items or not nxt:
-                break
+            closed = sum(1 for c in items if c.end_date and c.end_date < date.today())
+            if not items or not nxt or closed * 2 > len(items):
+                break                      # fin de liste, ou on arrive dans les concours terminés
             url = nxt
     LOG.info("jeu-concours.biz: %d concours collectés (%d pages lues)", len(found), len(seen))
     return list(found.values())

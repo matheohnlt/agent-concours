@@ -56,7 +56,10 @@ GOOD_GIFT_CARDS = ["amazon", "fnac", "darty", "boulanger", "cdiscount", "apple",
 
 # estimation quand la valeur n'est pas indiquée (prix neuf prudent, en euros)
 ESTIMATES = [
-    (r"\b(voiture|vehicule|automobile|tesla)\b", 15000), (r"\b(moto|scooter)\b", 3000),
+    # un véhicule à gagner, pas « location de voiture » ni « diffuseur pour voiture »
+    (r"^\W*(1|une?|\d+) (voitures?|vehicules?|automobiles?)\b|\btesla\b|\bpeugeot \d{3,4}\b|\bfiat 500\b|"
+     r"\bmini cooper\b|^\W*(1|une?) (renault|citroen|dacia|toyota|volkswagen|kia|hyundai)\b", 15000),
+    (r"^\W*(1|une?|\d+) (motos?|scooters?)\b", 3000),
     (r"\biphone \d+ pro\b", 1100), (r"\biphone\b", 800), (r"\bmacbook\b", 1100), (r"\bipad pro\b", 1000),
     (r"\bipad\b", 400), (r"\bsamsung galaxy s\d+", 800), (r"\bgalaxy\b", 400), (r"\bpixel\b", 600),
     (r"\bps5\b|\bplaystation 5\b", 450), (r"\bxbox series x\b", 450), (r"\bxbox\b", 300),
@@ -69,9 +72,9 @@ ESTIMATES = [
     (r"\bsonos\b", 300), (r"\bbarre de son\b", 250), (r"\btrottinettes? electriques?\b", 350),
     (r"\b(velos? electriques?|vae)\b", 1200), (r"\bsmartphones?\b", 300),
     # ex-exclusions : comptent désormais dès 100 €
-    (r"\bcroisieres?\b", 1500), (r"\b(voyage|sejour)s? .{0,40}\b(new york|japon|bali|maurice|maldives|"
+    (r"\bcroisieres?\b", 1500), (r"\b(\d+|une?) (voyage|sejour)s? .{0,40}\b(new york|japon|bali|maurice|maldives|"
      r"thailande|canada|antilles|reunion|mexique|caraibes|usa|etats-unis)\b", 2500),
-    (r"\b(voyages?|sejours?)\b", 800), (r"\bweek-?ends?\b", 300), (r"\bthermomix\b", 1400),
+    (r"\b(\d+|une?) (voyages?|sejours?)\b", 800), (r"\b(\d+|une?) week-?ends?\b", 300), (r"\bthermomix\b", 1400),
     (r"\bmonsieur cuisine\b", 400), (r"\brobot (cuiseur|patissier)\b", 400), (r"\bkitchenaid\b", 500),
     (r"\bdyson\b", 450), (r"\b(aspirateur|robot) (robot|laveur|aspirateur)\b", 300), (r"\baspirateurs?\b", 150),
     (r"\blave-(linge|vaisselle)\b", 450), (r"\b(refrigerateur|frigo)\b", 600),

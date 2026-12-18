@@ -78,3 +78,12 @@ def test_first_real_run_cases():
     assert evaluate(mk(["1 moto KTM 390 (6749€)"])).category == "gros lot"
     assert evaluate(mk(["1 virement de 10000€"])).category == "argent"
     assert evaluate(mk(["Inscrivez-vous : 1 chèque de 500€"], principle="Inscrivez-vous pour tenter votre chance")).keep
+
+
+def test_estimates_not_fooled():
+    assert evaluate(mk(["15 week-ends de location de voiture Avis"])).value == 300
+    assert not evaluate(mk(["4 diffuseurs de parfum pour voiture"])).keep
+    assert not evaluate(mk(["3 sacs de voyage"])).keep
+    assert evaluate(mk(["1 séjour de 3 nuits pour 2 personnes en Suisse"])).value == 800
+    assert evaluate(mk(["1 Peugeot 208"])).keep
+    assert evaluate(mk(["1 voiture électrique"])).value == 15000
