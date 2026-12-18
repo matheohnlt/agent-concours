@@ -87,3 +87,16 @@ def test_estimates_not_fooled():
     assert evaluate(mk(["1 séjour de 3 nuits pour 2 personnes en Suisse"])).value == 800
     assert evaluate(mk(["1 Peugeot 208"])).keep
     assert evaluate(mk(["1 voiture électrique"])).value == 15000
+
+
+def test_dedupe_across_directories():
+    from agent.main import dedupe
+    a = mk(["6 bons d'achat Cdiscount de 500€"], organizer="cdiscount.com")
+    a.source, a.source_id = "ledemondujeu", "1"
+    b = mk(["6 bons d'achat Cdiscount de 500 euros"], organizer="Cdiscount")
+    b.source, b.source_id = "jeuconcoursbiz", "2"
+    other = mk(["1 TV (500€)"], organizer="Darty")
+    other.source, other.source_id = "jeuconcoursbiz", "3"
+    todo, twins = dedupe([(a, None), (b, None), (other, None)])
+    assert [c.key for c, _ in todo] == ["ledemondujeu:1", "jeuconcoursbiz:3"]
+    assert twins == {"ledemondujeu:1": ["jeuconcoursbiz:2"]}

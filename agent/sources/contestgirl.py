@@ -45,6 +45,7 @@ def fetch(session: requests.Session | None = None) -> list[Contest]:
                 LOG.warning("contestgirl: %s injoignable (%s)", url, e)
                 break
             if r.status_code != 200:
+                LOG.warning("contestgirl: %s a répondu %s", url, r.status_code)
                 break
             blocks = parse_listing(r.text, keep_all=True)
             seen_blocks += len(blocks)

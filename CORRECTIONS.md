@@ -2,6 +2,16 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-18 – Premier passage de la nouvelle version (12 h 41)
+
+Bilan : 3 927 concours collectés, 403 retenus, 286 à jouer, tous joués en 21 min (3 navigateurs) : **30 participations envoyées** (contre 6 la veille), 184 ignorés, 69 échecs. Boîte mail : 2 confirmations, 2 pubs, aucun gain.
+Causes : aucun formulaire trouvé 115, résultat inconnu après envoi 38, captcha 32 (+6 après envoi), délai dépassé 21, création de compte 13, refus du site 10.
+
+Corrections :
+- Un même concours listé sur les deux annuaires était joué deux fois (Cdiscount, Lonely Planet, Atelier Tuffery…, 9 cas). Les concours de même organisateur et même date de fin venant d'annuaires différents sont maintenant regroupés avant le passage, et le résultat est enregistré pour les deux.
+- Contestgirl n'a renvoyé aucune page depuis GitHub ce midi (alors qu'il répondait la nuit) : le code HTTP est maintenant écrit dans le journal pour comprendre.
+- « Aucun formulaire trouvé » (surtout des sites de presse : Courrier Picard, Europe 1, Nice-Matin, Ici…) : le journal note maintenant le nombre de champs visibles et les sites des cadres de la page, pour corriger au prochain passage.
+
 ## 2026-12-18 – Dépôt public : plus de temps de jeu
 
 - Mathéo a choisi de rendre le dépôt public (minutes GitHub illimitées). Vérifié avant : aucun secret ni donnée personnelle dans le code ni dans l'historique git (adresses d'exemple seulement ; identité, mail et mots de passe sont des secrets GitHub, qui restent cachés).

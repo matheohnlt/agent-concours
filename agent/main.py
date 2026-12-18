@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 import time
 from collections import Counter
@@ -75,6 +76,7 @@ def cmd_run(args) -> int:
         LOG.info("passage complet déjà fait aujourd'hui : tri des mails seulement")
         return cmd_mail(args, hist) if not args.no_mail else 0
     todo = [(c, v) for c, v in collect() if hist.should_play(c.key, c.is_daily, c.is_weekly)]
+    todo, twins = dedupe(todo)
     todo = todo[: args.limit]
     LOG.info("%d concours à jouer aujourd'hui (%d navigateurs en parallèle)", len(todo), config.WORKERS)
     _health_alerts(hist)
@@ -102,6 +104,8 @@ def cmd_run(args) -> int:
             stats["doublon parallèle"] += 1      # même page jouée par un autre navigateur pendant ce passage
         hist.record(c.key, r.status, organizer=c.organizer, url=r.final_url, reason=r.reason,
                     prize=v.prize, value=v.value)
+        for t in twins.get(c.key, []):         # le même concours vu sur l'autre annuaire
+            hist.data["participations"][t] = dict(hist.data["participations"][c.key])
         if r.status == "won":
             hist.add_win(organizer=c.organizer, prize=v.prize, value=v.value, url=r.final_url)
             notify.alert(f"🎉 Instant gagnant chez {c.organizer}",
@@ -123,6 +127,31 @@ def cmd_run(args) -> int:
     if not args.no_mail:
         cmd_mail(args, hist)
     return 0
+
+
+def _org_key(org: str) -> str:
+    o = filtering.norm(org).removeprefix("www.")
+    o = re.sub(r"\.(fr|com|net|org|eu|be|bzh|gr|io|co\.uk)$", "", o)
+    return re.sub(r"[^a-z0-9]", "", o)[:6]
+
+
+def dedupe(todo: list[tuple]) -> tuple[list[tuple], dict[str, list[str]]]:
+    """Un même concours listé sur deux annuaires (même organisateur, même date de fin) n'est joué qu'une fois.
+
+    Renvoie la liste à jouer et, pour chaque concours gardé, les clés de ses jumeaux (enregistrés avec lui).
+    """
+    seen: dict[tuple, str] = {}
+    twins: dict[str, list[str]] = {}
+    out = []
+    for c, v in todo:
+        k = (_org_key(c.organizer), c.end_date)
+        first = seen.get(k)
+        if first and k[0] and c.end_date and not first.startswith(c.source + ":"):
+            twins.setdefault(first, []).append(c.key)
+            continue
+        seen.setdefault(k, c.key)
+        out.append((c, v))
+    return out, twins
 
 
 def _full_run_done_today(hist: History) -> bool:
