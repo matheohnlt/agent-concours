@@ -200,10 +200,10 @@ class Participant:
             if frame is not None:
                 break
             if attempt == 2:
-                return Result("skipped", "aucun formulaire trouvé", page.url)
+                return Result("skipped", "aucun formulaire trouvé" + _hint(page), page.url)
             new_page = self._click_entry(page)
             if new_page is None:
-                return Result("skipped", "aucun formulaire trouvé", page.url)
+                return Result("skipped", "aucun formulaire trouvé" + _hint(page), page.url)
             page = new_page            # le bouton a pu ouvrir le jeu dans un nouvel onglet
             _settle(page)
             _wait_for_email_field(page, 5000)
@@ -407,6 +407,17 @@ def _body_text(page: Page) -> str:
         except Exception:  # noqa: BLE001
             continue
     return "\n".join(texts)
+
+
+def _hint(page: Page) -> str:
+    """Indice pour comprendre plus tard pourquoi aucun formulaire n'a été vu (sans donnée personnelle)."""
+    try:
+        frames = sorted({(fr.url or "").split("/")[2] for fr in page.frames[1:]
+                         if (fr.url or "").startswith("http")})[:3]
+        n = page.evaluate("document.querySelectorAll('input:not([type=hidden])').length")
+        return f" (champs: {n}; cadres: {', '.join(frames) or 'aucun'})"
+    except Exception:  # noqa: BLE001
+        return ""
 
 
 def _signature(scan: dict) -> tuple:
