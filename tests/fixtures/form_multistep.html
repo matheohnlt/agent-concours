@@ -1,0 +1,12 @@
+<html><body><h1>Grand jeu : gagnez un iPhone</h1><div id="res"></div>
+<form id="s1" onsubmit="event.preventDefault(); this.remove(); document.getElementById('s2').style.display='block';">
+ <input type="email" name="email" placeholder="Votre e-mail pour participer au jeu" required>
+ <button type="submit">Je participe</button>
+</form>
+<form id="s2" style="display:none" onsubmit="event.preventDefault(); if(!this.firstname.value||!this.lastname.value) return; this.remove(); document.getElementById('res').innerText='Merci, participation enregistrée';">
+ <p>Règlement du jeu concours : complétez vos coordonnées</p>
+ <input name="firstname" placeholder="Prénom" required><input name="lastname" placeholder="Nom" required>
+ <input name="email2" type="email" placeholder="Confirmez votre e-mail">
+ <input name="zip" placeholder="Code postal">
+ <button type="submit">Valider</button>
+</form></body></html>

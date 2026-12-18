@@ -1,0 +1,10 @@
+<html><body><h1>Tirage au sort : gagnez 500 €</h1><div id="res"></div>
+<form id="f" onsubmit="event.preventDefault(); this.remove(); document.getElementById('res').innerText='Merci pour votre participation';">
+ <input name="firstname" placeholder="Prénom" required><input name="lastname" placeholder="Nom" required>
+ <input type="email" name="email" placeholder="Email" required>
+ <label><input type="checkbox" name="rules" required> J'accepte le règlement</label>
+ <button class="g-recaptcha" data-sitekey="x" type="submit">Je participe</button>
+ <p>Ce site est protégé par reCAPTCHA et les règles de confidentialité de Google s'appliquent.</p>
+</form>
+<div class="grecaptcha-badge" style="width:256px;height:60px;position:fixed;bottom:0;right:0"><div class="grecaptcha-logo"></div></div>
+</body></html>

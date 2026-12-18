@@ -19,7 +19,7 @@ def test_values():
 def test_categories():
     assert categorize("1 chèque de 500€") == "argent"
     assert categorize("1 carte cadeau Amazon de 200€") == "carte cadeau"
-    assert categorize("1 carte cadeau Jardiland de 200€") == ""
+    assert categorize("1 carte cadeau Jardiland de 200€") == "carte cadeau"
     assert categorize("1 PlayStation 5") == "high-tech"
     assert categorize("1 Peugeot 208") == "gros lot"
 
@@ -30,14 +30,44 @@ def test_keep_money_and_tech():
     assert v.keep and v.estimated and v.value == 450
 
 
-def test_exclusions():
-    assert not evaluate(mk(["1 séjour à l'île Maurice (6000€)"])).keep
-    assert not evaluate(mk(["1 couette + 2 oreillers (439€)"])).keep
-    assert not evaluate(mk(["10 places de cinéma (83€)"])).keep
+def test_everything_worth_100_is_kept():
+    # règle du 18/12 : tout lot d'au moins 100 €, quelle que soit la catégorie
+    assert evaluate(mk(["1 séjour à l'île Maurice (6000€)"])).keep
+    assert evaluate(mk(["1 couette + 2 oreillers (439€)"])).keep
+    assert evaluate(mk(["15 week-ends de location de voiture Avis (300€)"])).keep
+    assert evaluate(mk(["1 fauteuil valeur 250 €"])).keep
+    assert evaluate(mk(["20 cartes cadeaux Airbnb de 1200€"])).category == "carte cadeau"
+    assert evaluate(mk(["1 Thermomix TM7"])).value == 1400
+    v = evaluate(mk(["1 guitare American Professional Jaguar + 1 processeur valeur 4 254 €"]))
+    assert v.keep and v.category == "autre" and v.value == 4254
+    assert not evaluate(mk(["10 places de cinéma (83€)"])).keep          # moins de 100 €
+
+
+def test_not_real_prizes():
+    assert not evaluate(mk(["5 bons de réduction Ikea de 2000 euros"])).keep
+    assert not evaluate(mk(["1 bon de paris Winamax de 1000 euros"])).keep
+
+
+def test_still_impossible():
     assert not evaluate(mk(["1 MacBook Air (1300€)"], principle="Suivez 2 comptes", tags=["Instagram"])).keep
     assert not evaluate(mk(["Des virements bancaires"], principle="Inscrivez-vous + répondez à des sondages")).keep
-    assert not evaluate(mk(["20 cartes cadeaux Airbnb de 1200€"])).keep
     assert not evaluate(mk(["1 iPhone 16"], conditions="Jeu ouvert aux titulaires d'une carte Mastercard")).keep
+    assert not evaluate(mk(["1 iPhone 16 (900€)"], conditions="Réservé aux résidents de Belgique")).keep
+
+
+def test_questions_and_no_purchase_are_tried():
+    assert evaluate(mk(["1 chèque de 500€"], principle="Laissez vos coordonnées + répondez à 1 question")).keep
+    assert evaluate(mk(["1 chèque de 500€"], principle="Jeu sans obligation d'achat : laissez vos coordonnées")).keep
+    assert evaluate(mk(["1 chèque de 500€"], principle="Jouez sur la page du jeu")).keep
+
+
+def test_foreign_values():
+    assert stated_value("a Tremonti PRS guitar worth $1,500") == 1500
+    assert stated_value("£250 Amazon voucher") == 250
+    c = mk(["a $500 Amazon gift card"])
+    c.currency = "USD"
+    v = evaluate(c)
+    assert v.keep and v.value == 430
 
 
 def test_no_estimate_when_not_serious():
@@ -45,19 +75,6 @@ def test_no_estimate_when_not_serious():
 
 
 def test_first_real_run_cases():
-    assert not evaluate(mk(["1 traversée A/R pour 2 avec voiture et cabine (900€)"])).keep
-    assert not evaluate(mk(["15 week-ends de location de voiture Avis (300€)"])).keep
-    assert not evaluate(mk(["5 bons de réduction Ikea de 2000 euros"])).keep
-    assert not evaluate(mk(["1 bon de paris Winamax de 1000 euros"])).keep
-    assert not evaluate(mk(["1 double kit de communication moto (230€)"])).keep
-    assert not evaluate(mk(["1 jeu Farming Simulator 25 sur PS5"])).keep
     assert evaluate(mk(["1 moto KTM 390 (6749€)"])).category == "gros lot"
     assert evaluate(mk(["1 virement de 10000€"])).category == "argent"
-
-
-def test_resellable_big_lots():
-    v = evaluate(mk(["1 guitare American Professional Jaguar + 1 processeur valeur 4 254 €"]))
-    assert v.keep and v.category == "revendable"
-    assert not evaluate(mk(["1 fauteuil valeur 250 €"])).keep
-    assert not evaluate(mk(["1 séjour Center Parcs valeur 700 €"])).keep
     assert evaluate(mk(["Inscrivez-vous : 1 chèque de 500€"], principle="Inscrivez-vous pour tenter votre chance")).keep

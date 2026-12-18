@@ -2,11 +2,29 @@
 // Retourne {captcha, password, formFound, fields:[...], submit:idx|null}
 () => {
   const html = document.documentElement.outerHTML.toLowerCase();
-  const captcha = /recaptcha|hcaptcha|h-captcha|cf-turnstile|challenges\.cloudflare|friendlycaptcha|frc-captcha|geetest|arkoselabs|funcaptcha|mtcaptcha|captcha/.test(html);
   const visible = el => {
     const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
   };
+  // Captcha « à résoudre » : une case « je ne suis pas un robot », une grille d'images, un code à recopier…
+  // Ces sites sont toujours ignorés. Un reCAPTCHA invisible (simple badge, rien à résoudre) n'empêche pas
+  // d'essayer : si le site affiche ensuite un défi, l'agent abandonne (« captcha après envoi »).
+  const challengeSel = [
+    'div.g-recaptcha:not([data-size="invisible"])', 'iframe[src*="recaptcha/api2/anchor"]:not([src*="size=invisible"])',
+    'iframe[src*="recaptcha/enterprise/anchor"]:not([src*="size=invisible"])', 'iframe[src*="recaptcha/api2/bframe"]',
+    'iframe[src*="recaptcha/enterprise/bframe"]', 'div.h-captcha:not([data-size="invisible"])', 'iframe[src*="hcaptcha.com"]',
+    '.cf-turnstile', 'iframe[src*="challenges.cloudflare.com"]', '.frc-captcha', '[class*="geetest"]',
+    'iframe[src*="arkoselabs"]', 'iframe[src*="funcaptcha"]', '.mtcaptcha', 'input[name*="captcha" i]',
+    'input[id*="captcha" i]', 'img[src*="captcha" i]', 'img[alt*="captcha" i]', '[class*="captcha" i]:not(.grecaptcha-badge):not(.grecaptcha-logo):not(.g-recaptcha):not(button):not(input):not(a)'
+  ].join(',');
+  const challenges = [...document.querySelectorAll(challengeSel)].filter(e => {
+    if (!visible(e)) return false;
+    const r = e.getBoundingClientRect();
+    return r.width > 30 && r.height > 20;               // pas le petit badge en bas de page
+  });
+  const captcha = challenges.length > 0 ||
+    /cf-chl|just a moment\.\.\.|verify you are human|vérifiez que vous êtes humain/.test(html) && !document.querySelector('form');
+  const captchaInvisible = !captcha && /recaptcha|hcaptcha|turnstile|captcha/.test(html);
   const labelOf = el => {
     let t = [];
     if (el.id) { const l = document.querySelector(`label[for="${CSS.escape(el.id)}"]`); if (l) t.push(l.innerText); }
@@ -24,7 +42,7 @@
   };
   const emails = [...document.querySelectorAll('input')].filter(i =>
     visible(i) && (i.type === 'email' || /mail/i.test(i.name + i.id + i.placeholder + (i.getAttribute('autocomplete')||''))));
-  if (!emails.length) return {captcha, password: false, formFound: false, fields: [], submit: null};
+  if (!emails.length) return {captcha, captchaInvisible, password: false, formFound: false, fields: [], submit: null};
   // conteneur de chaque champ email : son <form>, sinon l'ancêtre le plus proche qui contient un bouton
   const containerOf = em => {
     let r = em.closest('form');
@@ -44,7 +62,7 @@
   };
   let root = null, best = -99;
   for (const em of emails) { const c = containerOf(em); const sc = scoreOf(c); if (sc > best) { best = sc; root = c; } }
-  if (best < 0) return {captcha, password: false, formFound: false, fields: [], submit: null};
+  if (best < 0) return {captcha, captchaInvisible, password: false, formFound: false, fields: [], submit: null};
   root = root || document.body;
   const els = [...root.querySelectorAll('input, select, textarea')].filter(e =>
     !['hidden','submit','button','image','reset','file'].includes(e.type) && (visible(e) || e.type === 'checkbox' || e.type === 'radio'));
@@ -61,5 +79,5 @@
   let submit = btns.find(b => b.type === 'submit') ||
                btns.find(b => /particip|valid|jouer|joue|envoy|tente|inscri|confirm|go\b|ok\b|submit|gagn|termin|suivant/i.test(b.innerText || b.value || ''));
   if (submit) submit.setAttribute('data-agent-submit', '1');
-  return {captcha, password, formFound: true, fields, submit: submit ? 1 : null};
+  return {captcha, captchaInvisible, password, formFound: true, fields, submit: submit ? 1 : null};
 }
