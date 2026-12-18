@@ -1,0 +1,10 @@
+<html><body><h1>Win a gaming laptop</h1><div id="res"></div>
+<form id="f" onsubmit="event.preventDefault(); this.remove(); document.getElementById('res').innerText='Thanks for entering! Good luck.';">
+ <input name="first_name" placeholder="First Name" required><input name="last_name" placeholder="Last Name" required>
+ <input type="email" name="email" placeholder="Email Address" required>
+ <select name="country" required><option value="">Country</option><option value="US">United States</option><option value="FR">France</option></select>
+ <select name="state"><option value="">State/Province</option><option value="CA">California</option><option value="XX">Outside US</option></select>
+ <label><input type="checkbox" name="rules" required> I agree to the Official Rules</label>
+ <label><input type="checkbox" name="mk"> Send me promotional offers</label>
+ <button type="submit">Enter Now</button>
+</form></body></html>

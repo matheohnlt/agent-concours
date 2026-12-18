@@ -2,9 +2,9 @@
 
 Agent 100 % automatique qui, chaque jour :
 
-1. **collecte** les jeux concours français sur [Le Démon du Jeu](https://www.ledemondujeu.com) et [Jeu-concours.biz](https://www.jeu-concours.biz) (tirages au sort et instants gagnants) ;
-2. **filtre** : un lot pertinent d'au moins 100 € (argent d'abord, puis high-tech, consoles, grosses cartes cadeaux, voitures ; pas de voyage, d'électroménager ni de mode). Valeur estimée quand elle manque, seulement sur les concours sérieux ;
-3. **participe** seul aux concours « laissez vos coordonnées » avec l'adresse mail dédiée. Il répond aux questionnaires quand l'annuaire publie les réponses. Il ignore les sites avec captcha, les créations de compte, les quiz sans réponse connue, les réseaux sociaux, les achats et les cartes bancaires. Il décoche les cases « offres partenaires » facultatives ;
+1. **collecte** les jeux concours sur [Le Démon du Jeu](https://www.ledemondujeu.com) et [Jeu-concours.biz](https://www.jeu-concours.biz) (tout le site : catégories, fréquences, nouveautés, clôtures), plus les concours **ouverts à l'international** listés sur [Contestgirl](https://www.contestgirl.com) ;
+2. **filtre** : tout concours dont un lot vaut au moins 100 €, quelle que soit la catégorie (argent joué en premier, puis gros lots, high-tech, cartes cadeaux, puis le reste par valeur). Valeur estimée quand elle manque, seulement sur les concours sérieux ;
+3. **participe** seul, avec 3 navigateurs en parallèle et l'adresse mail dédiée, aux formulaires en français, anglais, allemand, néerlandais, espagnol et italien (y compris en plusieurs étapes ou dans un nouvel onglet). Il répond aux questionnaires quand l'annuaire publie les réponses. Il ignore les captchas à résoudre, les créations de compte, les réseaux sociaux, les achats et les cartes bancaires. Il décoche les cases « offres partenaires » facultatives ;
 4. **gère la boîte mail** dédiée : tri en dossiers (`Concours Gagné`, `Concours Confirmations`, `Concours Pubs`, `Concours Suspect`), confirmation des participations, pubs mises à la corbeille au bout de 30 jours ;
 5. **te prévient par mail**, sur ton adresse principale, à chaque gain probable (le mail de l'organisateur est joint, pour pouvoir répondre vite).
 
@@ -36,7 +36,9 @@ Tant que l'identité est incomplète, l'agent fonctionne en **test à blanc** : 
 ## Limites connues
 
 - Beaucoup de règlements interdisent la participation automatisée : un gain peut être annulé si l'organisateur le détecte.
-- Les sites avec captcha (nombreux) sont ignorés.
+- Les sites qui affichent un captcha à résoudre (nombreux) sont ignorés. Un reCAPTCHA invisible (simple badge) n'empêche pas d'essayer ; si un défi apparaît après l'envoi, l'agent abandonne.
+- Concours étrangers : seuls ceux ouverts à l'international sont joués (ailleurs, un gain serait refusé à une adresse française).
+- Dépôt privé = 2 000 minutes GitHub par mois : le premier passage du jour joue 40 min, les rattrapages 10 min.
 - X (Twitter) viendra dans un second temps. Instagram est volontairement exclu (bannissement rapide).
 
 ## Commandes

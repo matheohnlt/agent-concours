@@ -1,11 +1,12 @@
-"""Filtre : garde les concours dont un lot pertinent vaut au moins 100 €.
+"""Filtre : garde tout concours dont un lot vaut au moins 100 €.
 
-Règles voulues par Mathéo :
-- priorité à l'argent, puis high-tech, consoles, grosses cartes cadeaux utilisables en France, très gros lots (voitures) ;
-- pas de voyage, d'électroménager, de mode ;
-- valeur estimée quand elle n'est pas indiquée, seulement si le concours a l'air sérieux.
-Seuls les concours « laissez vos coordonnées » sur un site web sont joués (pas de réseau social, pas de quiz,
-pas d'inscription à un panel de sondages, pas d'achat ni de carte bancaire).
+Règle de Mathéo (18/12) : « dès qu'il y a un lot à plus de 100 €, on y va, pas de question à se poser ».
+- aucune catégorie n'est exclue (voyages, électroménager, mode… comptent aussi) : seule la valeur compte ;
+- seuls sont écartés les « lots » qui n'en sont pas (bons de réduction, remises) ;
+- valeur estimée quand elle n'est pas indiquée, si le concours a l'air sérieux ;
+- l'ordre de passage reste : argent, gros lots, high-tech, cartes cadeaux, puis le reste par valeur.
+Restent impossibles à jouer seul : réseaux sociaux, achats, carte bancaire, SMS, courrier, envoi de photo,
+panels de sondages, conditions qu'on ne remplit pas (client d'une enseigne, résident d'un autre pays…).
 """
 from __future__ import annotations
 
@@ -40,27 +41,11 @@ TECH = [r"\biphone\b", r"\bsmartphones?\b", r"\bsamsung galaxy\b", r"\bgalaxy\b"
 BIG = [r"\b(1|une?|\d+) (voitures?|vehicules?|automobiles?|motos?|scooters?)\b", r"\blot moto\b",
        r"\btesla\b", r"\bpeugeot \d{3,4}\b", r"\brenault\b", r"\bfiat 500\b", r"\bmini cooper\b"]
 
-EXCLUDE = [
-    # voyages / séjours
-    r"\bsejours?\b", r"\bvoyages?\b", r"\bnuits?\b", r"\bweek-?ends?\b", r"\bcroisieres?\b", r"\bvols?\b",
-    r"\bhotel\b", r"\bhebergement\b", r"\bairbnb\b", r"\bcircuit\b", r"\bescapade\b", r"\bvacances\b",
-    # électroménager / maison
-    r"\baspirateurs?\b", r"\blave-", r"\brefrigerateur\b", r"\bfrigo\b", r"\bcafetiere\b", r"\bexpresso\b",
-    r"\bthermomix\b", r"\bmonsieur cuisine\b", r"\bfriteuse\b", r"\bairfryer\b", r"\bmicro-?ondes\b",
-    r"\bfour\b", r"\bplancha\b", r"\brobot (cuiseur|patissier|aspirateur)\b", r"\bblender\b",
-    r"\bcouettes?\b", r"\boreillers?\b", r"\bmatelas\b", r"\bliterie\b", r"\bmeubles?\b", r"\bcanape\b",
-    # mode / beauté
-    r"\bvetements?\b", r"\btenues?\b", r"\bt-?shirts?\b", r"\btee-?shirts?\b", r"\bsacs?\b", r"\bchaussures?\b",
-    r"\bbaskets?\b", r"\bsneakers?\b", r"\bbijoux?\b", r"\bmaquillage\b", r"\bcosmetiques?\b",
-    r"\bparfums?\b", r"\bsoins?\b", r"\bbeaute\b",
-    # sans intérêt
-    r"\bplaces? de cinema\b", r"\bplaces? de concert\b", r"\binvitations?\b", r"\bbebe\b", r"\bpoussette\b",
-    r"\babonnements?\b", r"\bgoodies\b", r"\bentrees?\b", r"\bbillets?\b", r"\bpass\b",
-    r"\bcoffrets?\b", r"\bpaniers? gourmands?\b", r"\bvins?\b", r"\bchampagne\b",
-    # vu au premier passage réel
-    r"\blocations?\b", r"\btraversees?\b", r"\bgetyourguide\b", r"\bbons? de reduction\b", r"\breduction\b",
-    r"\bremise\b", r"\bwinamax\b", r"\bbons? de paris\b", r"\bparis sportifs?\b", r"\bvestes?\b",
-    r"\bjeux? .{0,40}sur (ps5|ps4|xbox|switch|pc)\b", r"\bkit\b", r"\baccessoires?\b", r"\bsurprises?\b",
+# ce qui n'est pas un vrai lot (on ne peut rien en faire sans acheter)
+NOT_A_PRIZE = [
+    r"\bbons? de reduction\b", r"\breductions?\b", r"\bremises?\b", r"\bcodes? promo\b", r"-\s?\d+\s?%",
+    r"\bbons? de paris\b", r"\bparis sportifs?\b", r"\bfreebets?\b",
+    r"\bsurprises?\b",
 ]
 
 # cartes cadeaux : seulement les grosses enseignes utiles en France
@@ -71,7 +56,10 @@ GOOD_GIFT_CARDS = ["amazon", "fnac", "darty", "boulanger", "cdiscount", "apple",
 
 # estimation quand la valeur n'est pas indiquée (prix neuf prudent, en euros)
 ESTIMATES = [
-    (r"\b(voiture|vehicule|automobile|tesla)\b", 15000), (r"\b(moto|scooter)\b", 3000),
+    # un véhicule à gagner, pas « location de voiture » ni « diffuseur pour voiture »
+    (r"^\W*(1|une?|\d+) (voitures?|vehicules?|automobiles?)\b|\btesla\b|\bpeugeot \d{3,4}\b|\bfiat 500\b|"
+     r"\bmini cooper\b|^\W*(1|une?) (renault|citroen|dacia|toyota|volkswagen|kia|hyundai)\b", 15000),
+    (r"^\W*(1|une?|\d+) (motos?|scooters?)\b", 3000),
     (r"\biphone \d+ pro\b", 1100), (r"\biphone\b", 800), (r"\bmacbook\b", 1100), (r"\bipad pro\b", 1000),
     (r"\bipad\b", 400), (r"\bsamsung galaxy s\d+", 800), (r"\bgalaxy\b", 400), (r"\bpixel\b", 600),
     (r"\bps5\b|\bplaystation 5\b", 450), (r"\bxbox series x\b", 450), (r"\bxbox\b", 300),
@@ -83,6 +71,15 @@ ESTIMATES = [
     (r"\bgopro\b", 350), (r"\b(drone|dji)\b", 400), (r"\b(appareil photo|reflex|hybride)\b", 600),
     (r"\bsonos\b", 300), (r"\bbarre de son\b", 250), (r"\btrottinettes? electriques?\b", 350),
     (r"\b(velos? electriques?|vae)\b", 1200), (r"\bsmartphones?\b", 300),
+    # ex-exclusions : comptent désormais dès 100 €
+    (r"\bcroisieres?\b", 1500), (r"\b(\d+|une?) (voyage|sejour)s? .{0,40}\b(new york|japon|bali|maurice|maldives|"
+     r"thailande|canada|antilles|reunion|mexique|caraibes|usa|etats-unis)\b", 2500),
+    (r"\b(\d+|une?) (voyages?|sejours?)\b", 800), (r"\b(\d+|une?) week-?ends?\b", 300), (r"\bthermomix\b", 1400),
+    (r"\bmonsieur cuisine\b", 400), (r"\brobot (cuiseur|patissier)\b", 400), (r"\bkitchenaid\b", 500),
+    (r"\bdyson\b", 450), (r"\b(aspirateur|robot) (robot|laveur|aspirateur)\b", 300), (r"\baspirateurs?\b", 150),
+    (r"\blave-(linge|vaisselle)\b", 450), (r"\b(refrigerateur|frigo)\b", 600),
+    (r"\b(machine a cafe|expresso broyeur)\b", 350), (r"\b(canape|matelas)\b", 600),
+    (r"\bvelos?\b", 400), (r"\bbarbecues?\b", 250), (r"\bweber\b", 400),
 ]
 
 # types de participation qu'on sait faire seul : un formulaire de coordonnées
@@ -94,18 +91,23 @@ UNSUPPORTED_PRINCIPLE = [
     r"carte (bancaire|mastercard|visa|de fidelite)", r"telecharge[rz] l.appli", r"application mobile",
     r"envoyez (une|votre|vos) (photo|video|dessin)", r"\bphotos? de vous\b", r"dessin", r"redigez", r"racontez",
     r"trouvez les \d+ differences", r"actions demandees", r"visiter des pages",
-    r"sms", r"appel(ez)?", r"courrier", r"\bquiz\b", r"repondez", r"question", r"magasin", r"en boutique",
+    r"\bsms\b", r"\bappelez\b", r"courrier", r"magasin", r"en boutique",
     r"parrain",
+    # annuaires étrangers (anglais)
+    r"\bfollow\b", r"\bretweet", r"\brepost", r"\bpurchase\b", r"\breceipt\b", r"\bupload\b", r"\bin-store\b",
+    r"\btext (to|the word)\b", r"\bmail-in\b",
 ]
 UNSUPPORTED_TAGS = ["instagram", "facebook", "tiktok", "twitter", "youtube", "snapchat", "x (twitter)",
-                    "courrier", "sms", "magasin", "achat", "quiz", "question"]
+                    "courrier", "sms", "magasin", "achat"]
 UNSUPPORTED_CONDITIONS = [r"titulaires? d", r"clients?\b", r"adherents?", r"porteurs? de la carte",
-                          r"abonnes?\b", r"membres?\b", r"residant (en|a) (belgique|suisse|luxembourg|monaco)"
-                          r"(?! .*france)", r"reserve aux (moins|mineurs)", r"necessite", r"ligne .{0,25}active", r"sur presentation", r"\b(moins de 18|mineurs?)\b"]
+                          r"abonnes?\b", r"membres?\b", r"resid\w* (en|a|au|du|de) (belgique|suisse|luxembourg|monaco|canada|quebec)"
+                          r"(?! .*france)", r"reserve aux (belges|suisses|canadiens|luxembourgeois)", r"reserve aux (moins|mineurs)", r"necessite", r"ligne .{0,25}active", r"sur presentation", r"\b(moins de 18|mineurs?)\b"]
 
 
-RESALE_MIN_EUR = 300   # au-delà, un lot non exclu vaut le coup même hors catégorie (il se revend)
-RANK = {"argent": 5, "gros lot": 4, "high-tech": 3, "carte cadeau": 2, "revendable": 1}
+RANK = {"argent": 5, "gros lot": 4, "high-tech": 3, "carte cadeau": 2, "autre": 1}
+
+
+RATES = {"USD": 0.86, "GBP": 1.15, "CAD": 0.62, "CHF": 1.07, "EUR": 1.0}   # conversion prudente en euros
 
 
 @dataclass
@@ -123,18 +125,22 @@ def _any(patterns: list[str], text: str) -> bool:
 
 
 def stated_value(line: str) -> int | None:
-    """Valeur unitaire du lot écrite dans la ligne : « (1229€) », « de 150€ », « (65€ chacun) »."""
-    t = norm(line).replace(" ", " ").replace("\xa0", " ")
+    """Valeur unitaire du lot écrite dans la ligne : « (1229€) », « de 150€ », « worth $5,160 », « £500 »."""
+    t = norm(line).replace("\u202f", " ").replace("\xa0", " ")
+    num = r"(\d{1,3}(?:[ .,]\d{3})+|\d+)(?:[.,]\d{1,2}(?!\d))?"
     vals = []
-    for m in re.finditer(r"(\d{1,3}(?:[ .]\d{3})*|\d+)(?:,\d+)?\s?(?:€|euros?|eur\b)", t):
+    for m in re.finditer(num + r"\s?(?:€|euros?\b|eur\b|\$|dollars?\b|usd\b|£|gbp\b|chf\b)", t):
+        vals.append(m.group(1))
+    for m in re.finditer(r"(?:€|\$|£|usd|eur|chf)\s?" + num, t):
+        vals.append(m.group(1))
+    out = []
+    for v in vals:
         try:
-            vals.append(int(m.group(1).replace(" ", "").replace(".", "")))
+            out.append(int(re.sub(r"[ .,]", "", v)))
         except ValueError:
             pass
-    if not vals:
-        return None
-    # « (2500€) » à la fin = valeur totale du lot ; sinon on prend le plus grand montant
-    return max(vals)
+    # on prend le plus grand montant de la ligne
+    return max(out) if out else None
 
 
 def estimate_value(line: str) -> int | None:
@@ -150,7 +156,7 @@ def categorize(line: str) -> str:
     if _any(BIG, t):
         return "gros lot"
     if re.search(r"cartes? cadeaux?|bons? d.achat|e-?cartes?|credit d.achat", t):
-        return "carte cadeau" if any(g in t for g in GOOD_GIFT_CARDS) or "visa" in t else ""
+        return "carte cadeau"
     if _any(MONEY, t):
         return "argent"
     if _any(TECH, t):
@@ -165,18 +171,15 @@ def looks_serious(c: Contest) -> bool:
 
 
 def supported(c: Contest) -> tuple[bool, str]:
-    tags = " ".join(norm(t) for t in c.tags)
+    tags = re.sub(r"sans (obligation d.)?achat", " ", " ".join(norm(t) for t in c.tags))
     if any(t in tags for t in UNSUPPORTED_TAGS):
         return False, "réseau social ou participation hors formulaire"
     p = norm(c.principle)
-    if c.answers and re.search(r"questions?|quiz|repondez", p) and not re.search(r"change chaque jour", p):
-        # l'annuaire publie les réponses : on peut répondre au questionnaire
-        p = re.sub(r"\+?\s*(repondez a )?(\d+ )?(questions?|quiz)", " ", p)
-        p = re.sub(r"repondez", " ", p)
+    p = re.sub(r"sans (obligation d.)?achat|no purchase (necessary|required)", " ", p)
+    # questions et quiz : on tente quand même. Le navigateur répond si l'annuaire donne les réponses
+    # ou si la question est un simple choix sans bonne réponse, et abandonne sinon.
     if _any(UNSUPPORTED_PRINCIPLE, p):
         return False, "participation impossible à automatiser proprement"
-    if "coordonnees" not in p and "formulaire" not in p and "inscri" not in p and p:
-        return False, f"principe inconnu : {c.principle[:60]}"
     if _any(UNSUPPORTED_CONDITIONS, norm(c.conditions)):
         return False, "conditions non remplies"
     return True, ""
@@ -190,14 +193,12 @@ def evaluate(c: Contest) -> Verdict:
     serious = looks_serious(c)
     for line in c.prizes:
         t = norm(line)
-        if _any(EXCLUDE, t):
+        if _any(NOT_A_PRIZE, t):
             continue
-        cat = categorize(line)
+        cat = categorize(line) or "autre"
         val, est = stated_value(line), False
-        if not cat and val is not None and val >= RESALE_MIN_EUR:
-            cat = "revendable"      # gros lot non exclu qui se revend bien (guitare à 4 000 €…)
-        if not cat:
-            continue
+        if c.currency != "EUR" and val is not None:
+            val = int(val * RATES.get(c.currency, 1.0))
         if val is None and serious:
             val, est = estimate_value(line), True
         if val is None or val < config.MIN_VALUE_EUR:
@@ -211,5 +212,5 @@ def evaluate(c: Contest) -> Verdict:
 def score(v: Verdict) -> int:
     """Pour trier : argent d'abord, puis valeur."""
     bonus = {"argent": 3000, "gros lot": 2000, "high-tech": 1000, "carte cadeau": 500,
-             "revendable": 300}.get(v.category, 0)
+             "autre": 0}.get(v.category, 0)
     return bonus + min(v.value, 20000) // 10

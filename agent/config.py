@@ -12,8 +12,10 @@ HISTORY_FILE = DATA_DIR / "history.json"
 MIN_VALUE_EUR = 100            # valeur minimale d'un lot
 HISTORY_TTL_DAYS = 180         # durée de conservation de l'historique (les gains sont gardés à vie)
 ADS_TTL_DAYS = 30              # les pubs sont supprimées de la boîte mail après ce délai
-MAX_PARTICIPATIONS_PER_RUN = 80
-MAX_RUN_MINUTES = 40           # le job GitHub est coupé à 60 min : on garde de la marge
+MAX_PARTICIPATIONS_PER_RUN = 600
+MAX_RUN_MINUTES = int(os.environ.get("MAX_RUN_MINUTES") or 40)   # job GitHub coupé à 60 min : on garde de la marge
+CATCHUP_RUN_MINUTES = int(os.environ.get("CATCHUP_RUN_MINUTES") or 10)   # créneaux de rattrapage
+WORKERS = int(os.environ.get("WORKERS") or 3)                      # navigateurs en parallèle
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -36,6 +38,7 @@ class Identity:
     ville: str
     telephone: str     # 06XXXXXXXX
     pays: str = "France"
+    region: str = "Grand Est"
 
     @property
     def birth_parts(self) -> tuple[str, str, str]:

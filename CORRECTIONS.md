@@ -2,6 +2,24 @@
 
 Journal des corrections, ajustements et décisions, du plus récent au plus ancien.
 
+## 2026-12-18 (nuit) – Participer au maximum
+
+Demande de Mathéo : « dès qu'il y a un lot à plus de 100 €, on y va, dans chaque pays ».
+Constat sur les passages du 16 et 17/12 : 128 concours tentés, 61 ignorés pour captcha, 40 « aucun formulaire trouvé », 12 échecs après envoi, 6 participations. Jeu-concours.biz annonce ~1 800 concours en cours mais l'agent n'en lisait que ~220 (6 pages).
+
+Corrections :
+- Filtre : plus aucune catégorie exclue (voyages, électroménager, mode, cartes cadeaux de toute enseigne… comptent aussi). Seule la valeur compte : au moins 100 €, lue ou estimée (nouvelles estimations : séjour 800 €, croisière 1 500 €, Thermomix 1 400 €, Dyson 450 €…). Restent écartés : bons de réduction, paris sportifs, lots « surprise ».
+- Questions, quiz et principes inconnus ne sont plus écartés d'office : le navigateur essaie et abandonne seulement s'il ne sait pas répondre. Correction d'un bug : « sans obligation d'achat » faisait écarter le concours (le mot « achat »).
+- Jeu-concours.biz : ~110 pages lues (toutes les catégories de lots, quotidiens/hebdos/mensuels, étoiles, instants gagnants, nouveautés des 21 derniers jours, clôtures des 60 prochains jours) avec suivi des pages suivantes.
+- Nouvelle source internationale : Contestgirl (concours nord-américains), en ne gardant que ceux marqués « international / worldwide » ; les autres sont réservés aux résidents US/Canada et un gain serait refusé. Valeurs converties ($ ×0,86, £ ×1,15).
+- Captcha : on ignore toujours tout site qui affiche un captcha à résoudre (case « je ne suis pas un robot », images, code). Avant, le simple mot « captcha » dans le code de la page suffisait, y compris pour un reCAPTCHA invisible (petit badge, rien à résoudre). Ces pages sont maintenant tentées ; si un défi apparaît après l'envoi, l'agent abandonne (« captcha après envoi »). Les cadres des fournisseurs de captcha ne sont plus analysés comme des formulaires.
+- Formulaires en plusieurs écrans (e-mail puis coordonnées) : jusqu'à 3 écrans remplis.
+- Bouton « Participer » qui ouvre le jeu dans un nouvel onglet : l'agent suit l'onglet.
+- Formulaires étrangers : libellés, cases de consentement, boutons et messages de réussite en anglais, allemand, néerlandais, espagnol et italien ; pays « France / Frankreich / Francia… » ; champ « State / Province / Région » (Marne, Grand Est ou « Outside US »).
+- 3 navigateurs en parallèle (≈ 3 fois plus de concours joués par minute). Si deux annuaires mènent à la même page pendant le même passage, c'est compté « doublon parallèle ».
+- Minutes GitHub (dépôt privé, 2 000 min/mois) : si le passage du jour a tout joué, les créneaux suivants ne font que trier les mails ; sinon ils rattrapent 10 min au plus. Option `--force` pour rejouer à la main.
+- Hors périmètre, volontairement non fait : automatisation de comptes de réseaux sociaux (faux comportement humain, likes/follows automatiques, contournement de la détection de robots).
+
 ## 2026-12-17 – Plus de participations
 
 Bilan du premier vrai passage : 4 envoyées sur 9 à jouer. Sur 1 593 concours : 978 sur les réseaux sociaux (exclus volontairement), 363 sans lot pertinent ≥ 100 €, 182 jugés « impossibles à automatiser », 58 retenus, dont ~25 avec captcha.
@@ -74,6 +92,8 @@ Corrections :
 
 ## À faire
 
+- Vérifier sur le premier vrai passage les nouvelles pages de Jeu-concours.biz et la lecture de Contestgirl (écrites sans pouvoir ouvrir ces sites depuis l'environnement de Claude).
+- Autres annuaires étrangers ouverts à l'international (à évaluer).
 - Ajouter Dealabs comme source.
 - Ajouter X (Twitter) après validation du compte.
 - Ajuster les mots-clés après les premiers passages réels (voir le résumé hebdomadaire).

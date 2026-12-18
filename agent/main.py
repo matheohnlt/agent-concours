@@ -61,47 +61,58 @@ def cmd_preview(args) -> int:
 
 
 def cmd_run(args) -> int:
-    from playwright.sync_api import sync_playwright
-
-    from .participate import Participant
+    from .runner import Task, play_all
 
     ident = config.load_identity()
-    log.register_secrets(ident.secrets() + [config.mail_credentials()[1]] + list(config.callmebot_credentials()))
+    secrets = ident.secrets() + [config.mail_credentials()[1]] + list(config.callmebot_credentials())
+    log.register_secrets(secrets)
     dry = args.dry_run or not ident.is_complete
     if not ident.is_complete:
         LOG.warning("identité incomplète dans les secrets GitHub : mode test à blanc (aucun envoi)")
     hist = History.load()
+    if not args.force and not dry and _full_run_done_today(hist):
+        # créneau de rattrapage : le passage du jour a déjà eu lieu, on économise les minutes GitHub
+        LOG.info("passage complet déjà fait aujourd'hui : tri des mails seulement")
+        return cmd_mail(args, hist) if not args.no_mail else 0
     todo = [(c, v) for c, v in collect() if hist.should_play(c.key, c.is_daily, c.is_weekly)]
-    LOG.info("%d concours à jouer aujourd'hui", len(todo))
+    todo = todo[: args.limit]
+    LOG.info("%d concours à jouer aujourd'hui (%d navigateurs en parallèle)", len(todo), config.WORKERS)
     _health_alerts(hist)
     stats = Counter()
     reasons = Counter()
-    deadline = time.monotonic() + config.MAX_RUN_MINUTES * 60
-    with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
-        player = Participant(browser, ident, dry_run=dry)
-        for c, v in todo[: args.limit]:
-            if time.monotonic() > deadline:
-                LOG.info("durée maximale atteinte : la suite sera jouée demain")
-                break
-            r = player.play(c.url, already=lambda u, c=c: hist.page_played(u, c.is_daily, c.is_weekly),
-                            answers=c.answers)
-            stats[r.status] += 1
-            if r.status in ("skipped", "failed"):
-                reasons[r.reason.split(" (")[0][:50]] += 1
-            LOG.info("%-8s %s | %s | %s", r.status, c.organizer, v.prize[:60], r.reason)
-            if (dry and r.status == "skipped" and "test à blanc" in r.reason) or r.status == "duplicate":
-                continue   # rien n'a été envoyé : on n'enregistre pas
-            hist.record(c.key, r.status, organizer=c.organizer, url=r.final_url, reason=r.reason,
-                        prize=v.prize, value=v.value)
-            if r.status == "won":
-                hist.add_win(organizer=c.organizer, prize=v.prize, value=v.value, url=r.final_url)
-                notify.alert(f"🎉 Instant gagnant chez {c.organizer}",
-                             f"La page du concours affiche « gagné » !\nLot : {v.prize[:150]}\nPage : {r.final_url}\n"
-                             f"Un mail de confirmation devrait arriver dans la boîte dédiée.")
-        browser.close()
+    # le dépôt est privé : 2 000 minutes GitHub par mois. Le premier passage du jour a droit à
+    # MAX_RUN_MINUTES, les créneaux de rattrapage à CATCHUP_RUN_MINUTES seulement.
+    catchup = any(e.get("kind") == "run" and e.get("date") == date.today().isoformat() for e in hist.data["events"])
+    minutes = config.CATCHUP_RUN_MINUTES if catchup and not args.force else config.MAX_RUN_MINUTES
+    deadline = time.time() + minutes * 60
+    tasks = [Task(i, c.url, c.answers, c.is_daily, c.is_weekly) for i, (c, v) in enumerate(todo)]
+    for idx, r in play_all(tasks, ident, dry=dry, pages=hist.data["pages"], secrets=secrets,
+                           deadline=deadline, workers=config.WORKERS):
+        c, v = todo[idx]
+        if r is None:
+            stats["reporté"] += 1
+            continue
+        stats[r.status] += 1
+        if r.status in ("skipped", "failed"):
+            reasons[r.reason.split(" (")[0][:50]] += 1
+        LOG.info("%-8s %s | %s | %s", r.status, c.organizer, v.prize[:60], r.reason)
+        if (dry and r.status == "skipped" and "test à blanc" in r.reason) or r.status == "duplicate":
+            continue   # rien n'a été envoyé : on n'enregistre pas
+        if r.status == "entered" and hist.page_played(r.final_url, c.is_daily, c.is_weekly):
+            stats["doublon parallèle"] += 1      # même page jouée par un autre navigateur pendant ce passage
+        hist.record(c.key, r.status, organizer=c.organizer, url=r.final_url, reason=r.reason,
+                    prize=v.prize, value=v.value)
+        if r.status == "won":
+            hist.add_win(organizer=c.organizer, prize=v.prize, value=v.value, url=r.final_url)
+            notify.alert(f"🎉 Instant gagnant chez {c.organizer}",
+                         f"La page du concours affiche « gagné » !\nLot : {v.prize[:150]}\nPage : {r.final_url}\n"
+                         f"Un mail de confirmation devrait arriver dans la boîte dédiée.")
+        if sum(stats.values()) % 25 == 0:
+            hist.save()                          # sauvegarde régulière si le job est coupé
+    if stats["reporté"]:
+        LOG.info("durée maximale atteinte : %d concours seront joués au prochain passage", stats["reporté"])
     hist.event("run", **{k: int(n) for k, n in stats.items()}, sources=dict(SOURCE_COUNTS),
-               top_reasons=dict(reasons.most_common(5)))
+               top_reasons=dict(reasons.most_common(5)), full=not dry and len(todo) > 0)
     tried = stats["entered"] + stats["failed"] + stats["won"]
     if not dry and tried >= 5 and stats["entered"] + stats["won"] == 0:
         _alert_once(hist, "zero_entries", "Aucune participation réussie aujourd'hui",
@@ -114,6 +125,13 @@ def cmd_run(args) -> int:
     return 0
 
 
+def _full_run_done_today(hist: History) -> bool:
+    """Un passage a déjà joué aujourd'hui sans être coupé par la durée maximale."""
+    today = date.today().isoformat()
+    return any(e.get("kind") == "run" and e.get("date") == today and e.get("full") and not e.get("reporté")
+               for e in hist.data["events"])
+
+
 def _alert_once(hist: History, key: str, subject: str, text: str, every_days: int = 3) -> None:
     """Évite de spammer : une même alerte au plus tous les `every_days` jours."""
     last = hist.data.setdefault("alerts", {}).get(key, "")
@@ -124,7 +142,8 @@ def _alert_once(hist: History, key: str, subject: str, text: str, every_days: in
 
 
 def _health_alerts(hist: History) -> None:
-    dead = [n for n, k in SOURCE_COUNTS.items() if k == 0]
+    # contestgirl peut légitimement n'avoir aucun concours ouvert à l'international certains jours
+    dead = [n for n, k in SOURCE_COUNTS.items() if k == 0 and n != "contestgirl"]
     if dead:
         _alert_once(hist, "source_" + "_".join(dead), "Un annuaire de concours ne répond plus",
                     f"Aucun concours récupéré sur : {', '.join(dead)}. Le site a peut-être changé ou bloque "
@@ -186,6 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-mail", action="store_true")
     ap.add_argument("--limit", type=int, default=config.MAX_PARTICIPATIONS_PER_RUN)
+    ap.add_argument("--force", action="store_true", help="rejouer même si le passage du jour est fait")
     args = ap.parse_args(argv)
     return {"run": cmd_run, "mail": cmd_mail, "summary": cmd_summary, "preview": cmd_preview, "test-alerte": cmd_test_alert}[args.command](args)
 

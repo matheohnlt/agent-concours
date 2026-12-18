@@ -90,3 +90,50 @@ def test_picks_contest_form_not_newsletter(browser):
     assert page.locator("[name=hp]").input_value() == ""          # piège anti-robot laissé vide
     assert page.locator("[name=rules]").is_checked()
     ctx.close()
+
+
+def test_invisible_recaptcha_is_tried(browser):
+    # simple badge reCAPTCHA, rien à résoudre : on tente (un défi affiché ferait abandonner)
+    r = Participant(browser, ID).play((FIX / "form_invisible_captcha.html").as_uri())
+    assert r.status == "entered", r
+
+
+def test_multistep_form(browser):
+    r = Participant(browser, ID).play((FIX / "form_multistep.html").as_uri())
+    assert (r.status, r.reason) == ("entered", "participation confirmée"), r
+
+
+def test_entry_link_opens_new_tab(browser):
+    r = Participant(browser, ID).play((FIX / "form_popup.html").as_uri())
+    assert r.status == "entered", r
+
+
+def test_english_form(browser):
+    p = Participant(browser, ID)
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.goto((FIX / "form_english.html").as_uri())
+    fr, scan = p._find_form(page)
+    ok, why = p._fill(fr, scan)
+    assert ok, why
+    data = page.evaluate("Object.fromEntries(new FormData(document.getElementById('f')))")
+    assert data["first_name"] == "Jean" and data["last_name"] == "Test" and data["country"] == "FR"
+    assert data["state"] == "XX" and data["rules"] == "on" and "mk" not in data
+    ctx.close()
+    assert Participant(browser, ID).play((FIX / "form_english.html").as_uri()).status == "entered"
+
+
+def test_challenge_after_submit_abandons(browser):
+    r = Participant(browser, ID).play((FIX / "form_challenge_after.html").as_uri())
+    assert (r.status, r.reason) == ("skipped", "captcha après envoi"), r
+
+
+def test_parallel_runner():
+    import time
+    from agent.runner import Task, play_all
+    tasks = [Task(i, (FIX / f).as_uri(), [], False, False)
+             for i, f in enumerate(["form_ok.html", "form_english.html", "form_captcha.html"])]
+    got = dict(play_all(tasks, ID, dry=False, pages={}, secrets=[], deadline=time.time() + 120, workers=2))
+    assert [got[i].status for i in range(3)] == ["entered", "entered", "skipped"]
+    late = dict(play_all(tasks[:1], ID, dry=False, pages={}, secrets=[], deadline=time.time() - 1, workers=2))
+    assert late[0] is None

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 import time
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import urljoin
 
 import requests
@@ -19,28 +19,83 @@ from .. import config, log
 from ..models import Contest
 
 BASE = "https://www.jeu-concours.biz/"
-PAGES = ["nouveaux-concours.html", "concours-bientot-clos.html", "meilleursconcours.php", "tirageausort.php",
-         "quotidien.php", "jeux-concours-gagner-high-tech-hi-fi-smartphones-6.html"]
+# Le site annonce ~1 800 concours en cours. Jusqu'au 17/12 on ne lisait que 6 pages (~220 concours) :
+# on parcourt maintenant toutes les catégories de lots, les fréquences, les étoiles, les nouveautés
+# des 3 dernières semaines et les clôtures des 2 prochains mois (les doublons sont fusionnés).
+PAGES = [
+    "jeux-concours/", "nouveaux-concours.html", "concours-bientot-clos.html", "meilleursconcours.php",
+    "tirageausort.php", "instants-gagnants.php", "quotidien.php", "hebdomadaire.php", "mensuel.php",
+    "concours-5etoiles.php", "concours-4etoiles.php", "concours-3etoiles.php", "concours-1a2etoiles.php",
+    "jeux-concours-gagner-argent-bons-achat-1.html", "jeux-concours-gagner-high-tech-hi-fi-smartphones-6.html",
+    "jeux-concours-gagner-pc-informatique-14.html", "jeux-concours-gagner-consoles-de-jeux-video-7.html",
+    "jeux-concours-gagner-voitures-motos-velos-trottinettes-10.html", "jeux-concours-gagner-voyages-et-sejours-11.html",
+    "jeux-concours-gagner-maison-deco-19.html", "jeux-concours-gagner-cuisine-gastronomie-5.html",
+    "jeux-concours-gagner-bijoux-beaute-2.html", "jeux-concours-gagner-vetements-lingerie-4.html",
+    "jeux-concours-gagner-enfants-jouets-20.html", "jeux-concours-gagner-bebes-puericulture-13.html",
+    "jeux-concours-gagner-sports-materiel-places-match-15.html", "jeux-concours-gagner-coffrets-cadeaux-17.html",
+    "jeux-concours-gagner-loisirs-activites-18.html", "jeux-concours-gagner-inclassables-12.html",
+    "calendrier-de-l-avent.php",
+]
+NEW_DAYS_BACK = 21
+CLOSING_DAYS_AHEAD = 60
+MAX_PAGES_PER_LISTING = 8
 LOG = log.get()
 
 
-def fetch(session: requests.Session | None = None) -> list[Contest]:
+def _all_pages(today: date | None = None) -> list[str]:
+    today = today or date.today()
+    pages = list(PAGES)
+    pages += [f"nouveaux-concours-{(today - timedelta(days=d)):%d-%m-%Y}.html" for d in range(1, NEW_DAYS_BACK + 1)]
+    pages += [f"concours-clos-le-{(today + timedelta(days=d)):%d-%m-%Y}.html" for d in range(1, CLOSING_DAYS_AHEAD + 1)]
+    return pages
+
+
+def fetch(session: requests.Session | None = None, pages: list[str] | None = None) -> list[Contest]:
     s = session or requests.Session()
     s.headers.update({"User-Agent": config.USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"})
     found: dict[str, Contest] = {}
-    for page in PAGES:
-        try:
-            r = s.get(urljoin(BASE, page), timeout=30)
-        except requests.RequestException as e:
-            LOG.warning("jeu-concours.biz: %s injoignable (%s)", page, e)
-            continue
-        if r.status_code != 200:
-            continue
-        for c in parse_listing(r.text):
-            found.setdefault(c.key, c)
-        time.sleep(1.0)
-    LOG.info("jeu-concours.biz: %d concours collectés", len(found))
+    seen: set[str] = set()
+    for page in pages or _all_pages():
+        url = urljoin(BASE, page)
+        for _ in range(MAX_PAGES_PER_LISTING):
+            if url in seen:
+                break
+            seen.add(url)
+            try:
+                r = s.get(url, timeout=30)
+            except requests.RequestException as e:
+                LOG.warning("jeu-concours.biz: %s injoignable (%s)", url, e)
+                break
+            if r.status_code != 200:
+                break
+            items = parse_listing(r.text)
+            new = [c for c in items if c.key not in found]
+            for c in new:
+                found[c.key] = c
+            time.sleep(0.7)
+            nxt = next_page(r.text, url)
+            closed = sum(1 for c in items if c.end_date and c.end_date < date.today())
+            if not items or not nxt or closed * 2 > len(items):
+                break                      # fin de liste, ou on arrive dans les concours terminés
+            url = nxt
+    LOG.info("jeu-concours.biz: %d concours collectés (%d pages lues)", len(found), len(seen))
     return list(found.values())
+
+
+def next_page(html: str, url: str) -> str | None:
+    """Lien « page suivante » s'il existe (rel=next, « Suivant », « » »)."""
+    soup = BeautifulSoup(html, "lxml")
+    a = soup.find("a", rel="next") or soup.find("link", rel="next")
+    if not a:
+        for cand in soup.find_all("a", href=True):
+            t = cand.get_text(" ", strip=True).lower()
+            if t in ("suivant", "suivante", "page suivante", "»", "›", ">", "next") or t.startswith("suivant"):
+                a = cand
+                break
+    if not a or not a.get("href"):
+        return None
+    nxt = urljoin(url, a["href"])
+    return nxt if nxt != url and "jeu-concours.biz" in nxt else None
 
 
 def _lines(tag: Tag | None) -> list[str]:

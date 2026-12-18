@@ -19,6 +19,8 @@ class Contest:
     tags: list[str] = field(default_factory=list)     # « Tirage au sort », « Instagram », « Fréquence quotidienne »…
     comments: int = 0
     answers: list[str] = field(default_factory=list)  # réponses aux questions publiées par l'annuaire
+    currency: str = "EUR"  # devise des valeurs affichées (EUR, USD, GBP…)
+    country: str = "FR"    # pays de l'annuaire ; "WW" = concours ouvert à l'international
 
     @property
     def key(self) -> str:

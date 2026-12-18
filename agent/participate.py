@@ -23,16 +23,25 @@ LOG = log.get()
 SCAN_JS = (Path(__file__).parent / "form_scan.js").read_text(encoding="utf-8")
 
 ENTRY_BUTTON = re.compile(r"particip|\bjou(er|ez|e)\b|\bje joue|\btente|\bcommenc|c.est parti|j.en profite|"
-                          r"\bgo\b|\bstart|\bplay|d[ée]couvrir le jeu|acc[ée]der au jeu|\bj.y vais", re.I)
+                          r"\bgo\b|\bstart|\bplay|d[ée]couvrir le jeu|acc[ée]der au jeu|\bj.y vais|"
+                          r"\benter\b|enter (now|here|to win)|teilnehmen|mitmachen|deelnemen|doe mee|participa|"
+                          r"partecipa|gioca", re.I)
 SUCCESS = re.compile(r"merci|participation (a bien été |est )?(enregistr|valid|prise en compte)|bonne chance|"
                      r"vous (êtes|etes) inscrit|inscription (est )?(confirm|valid)|consultez votre (boîte|boite)|"
                      r"e-?mail de confirmation|perdu|dommage|pas gagn|retentez|à demain|a demain|"
-                     r"déjà participé|deja participe|vous avez gagné|félicitations", re.I)
-WIN_NOW = re.compile(r"(vous avez gagn|félicitations|felicitations|c.est gagn)", re.I)
-LOST_NOW = re.compile(r"perdu|dommage|pas gagn|retentez", re.I)
-ALREADY = re.compile(r"déjà participé|deja participe|déjà joué|deja joue|une seule participation", re.I)
+                     r"déjà participé|deja participe|vous avez gagné|félicitations|"
+                     r"thank you|thanks for (entering|your entry|participating)|you('re| are) (now )?entered|"
+                     r"entry (has been |was )?(received|submitted|confirmed|recorded)|good luck|"
+                     r"danke|vielen dank|bedankt|gracias|grazie|viel gl[üu]ck", re.I)
+WIN_NOW = re.compile(r"(vous avez gagn|félicitations|felicitations|c.est gagn|you('ve| have) won|"
+                     r"you('re| are) a winner|sie haben gewonnen|je hebt gewonnen)", re.I)
+LOST_NOW = re.compile(r"perdu|dommage|pas gagn|retentez|sorry|not a winner|did ?n.t win|try again|leider|helaas",
+                      re.I)
+ALREADY = re.compile(r"déjà participé|deja participe|déjà joué|deja joue|une seule participation|"
+                     r"already (entered|participated|played)|bereits teilgenommen", re.I)
 ERROR = re.compile(r"(champ|ce champ) (est )?(obligatoire|requis|invalide)|veuillez (renseigner|saisir|remplir)|"
-                   r"format (invalide|incorrect)|erreur", re.I)
+                   r"format (invalide|incorrect)|erreur|this field is required|please (enter|fill|complete)|"
+                   r"invalid", re.I)
 
 
 @dataclass
@@ -50,26 +59,33 @@ def _n(s: str) -> str:
 # ---------- reconnaissance des champs ---------------------------------------------------------
 KEYS = [
     ("email_confirm", r"(confirm|verif|repet|re-?saisi|retap).{0,20}(e-?mail|courriel)|(e-?mail|courriel).{0,20}(confirm|verif)"),
-    ("email", r"e-?mail|courriel|adresse mail|\bmail\b"),
-    ("prenom", r"pre-?nom|first.?name|given.?name|firstname|\bfname\b"),
-    ("nom", r"\bnom\b|last.?name|family.?name|lastname|surname|\blname\b|nom de famille"),
-    ("civilite", r"civilit|genre|\bsexe\b|gender|salutation|\btitle\b|madame|monsieur"),
+    ("email", r"e-?mail|courriel|adresse mail|\bmail\b|correo|posta elettronica"),
+    ("prenom", r"pre-?nom|first.?name|given.?name|firstname|\bfname\b|vorname|voornaam|\bnombre\b|\bnome\b"),
+    ("nom", r"\bnom\b|last.?name|family.?name|lastname|surname|\blname\b|nom de famille|nachname|"
+            r"achternaam|apellidos?|cognome|familienname"),
+    ("civilite", r"civilit|genre|\bsexe\b|gender|salutation|\btitle\b|madame|monsieur|anrede|aanhef|"
+                 r"tratamiento"),
     ("naissance_jour", r"(naiss|birth|dob).{0,15}(jour|day)|(jour|day).{0,15}(naiss|birth)|\bdob_?d|birth_?day\b"),
     ("naissance_mois", r"(naiss|birth|dob).{0,15}(mois|month)|(mois|month).{0,15}(naiss|birth)|\bdob_?m"),
     ("naissance_annee", r"(naiss|birth|dob).{0,15}(annee|year)|(annee|year).{0,15}(naiss|birth)|\bdob_?y"),
-    ("naissance", r"naissance|birth|\bdob\b|date de naiss|anniversaire|bday"),
-    ("code_postal", r"code.?postal|postal|\bcp\b|zip|postcode"),
-    ("ville", r"\bville\b|city|commune|localit"),
+    ("naissance", r"naissance|birth|\bdob\b|date de naiss|anniversaire|bday|geburt|geboorte|nacimiento|nascita"),
+    ("code_postal", r"code.?postal|postal|\bcp\b|zip|postcode|\bplz\b|postleitzahl|codigo postal|\bcap\b"),
+    ("ville", r"\bville\b|city|commune|localit|\bstadt\b|\bort\b|wohnort|woonplaats|plaats|ciudad|citta|town"),
     ("adresse2", r"(adresse|address).{0,6}(2|complement|ligne 2|line ?2)|complement d.adresse"),
-    ("adresse", r"adresse|address|\brue\b|street|voie"),
-    ("pays", r"\bpays\b|country"),
-    ("telephone", r"t[eé]l[eé]phone|\btel\b|mobile|portable|phone|gsm|numero de tel"),
+    ("adresse", r"adresse|address|\brue\b|street|voie|strasse|stra.e|\badres\b|direccion|indirizzo"),
+    ("pays", r"\bpays\b|country|\bland\b|\bpais\b|paese"),
+    ("region", r"\bstate\b|province|\bregion\b|departement|bundesland|county"),
+    ("telephone", r"t[eé]l[eé]phone|\btel\b|mobile|portable|phone|gsm|numero de tel|telefon|telefoon|cellulare"),
     ("age", r"\bage\b|quel age"),
 ]
 CONSENT_OK = r"reglement|conditions|cgu|cgv|termes|j.accepte|j.ai lu|accepte le|certifie|majeur|plus de 18|" \
-             r"politique de confidentialite|donnees personnelles|rgpd|participer au jeu|j.ai pris connaissance"
+             r"politique de confidentialite|donnees personnelles|rgpd|participer au jeu|j.ai pris connaissance|" \
+             r"i agree|i accept|terms|official rules|privacy|i am (at least )?18|over 18|of legal age|" \
+             r"teilnahmebedingungen|akzeptiere|datenschutz|voorwaarden|ga akkoord|acepto|bases legales|" \
+             r"accetto|regolamento"
 MARKETING = r"newsletter|offres?|partenaires?|actualit|promotion|communications? commerciale|bons plans|" \
-            r"informations? commerciale|recevoir|sollicitation|marketing|nouveautes|sms"
+            r"informations? commerciale|recevoir|sollicitation|marketing|nouveautes|sms|offers|partners|" \
+            r"promotional|updates|werbung|aanbiedingen|ofertas|offerte"
 
 
 def field_key(label: str, ftype: str) -> str:
@@ -92,7 +108,7 @@ def _value_for(key: str, ident: Identity) -> str:
         "email": ident.email, "email_confirm": ident.email, "prenom": ident.prenom, "nom": ident.nom,
         "naissance": f"{j}/{m}/{a}", "naissance_jour": j, "naissance_mois": m, "naissance_annee": a,
         "code_postal": ident.code_postal, "ville": ident.ville, "adresse": ident.adresse, "adresse2": "",
-        "pays": ident.pays, "telephone": ident.telephone, "age": str(_age(ident)),
+        "pays": ident.pays, "telephone": ident.telephone, "age": str(_age(ident)), "region": ident.region,
     }.get(key, "")
 
 
@@ -112,15 +128,23 @@ def _pick_option(key: str, options: list[list[str]], ident: Identity) -> str | N
     want = _n(_value_for(key, ident))
     if key == "civilite":
         male = _n(ident.civilite) in ("m", "m.", "mr", "monsieur", "homme")
-        pats = [r"^m\.?$|^mr\.?$|monsieur|homme|^h$|male$"] if male else [r"mme|madame|femme|^f$|female|^mlle"]
+        pats = ([r"^m\.?$|^mr\.?$|monsieur|homme|^h$|^male$|^herr$|^dhr|^sr\.?$|^sig"] if male else
+                [r"mme|madame|femme|^f$|female|^mlle|^mrs?\.?$|^ms\.?$|^frau$|^mevr|^sra"])
         for v, txt in options:
             if any(re.search(p, _n(txt)) or re.search(p, _n(v)) for p in pats):
                 return v
         return None
     if key == "pays":
         for v, txt in options:
-            if _n(txt) in ("france", "france metropolitaine") or _n(v) in ("fr", "fra", "france"):
+            if _n(txt) in ("france", "france metropolitaine", "frankreich", "francia", "frankrijk", "franca") \
+                    or _n(v) in ("fr", "fra", "france"):
                 return v
+        return None
+    if key == "region":
+        for pat in (r"marne|^51\b", r"grand.est", r"other|outside|international|non.?us|^n/?a$|autre|^none"):
+            for v, txt in options:
+                if v and re.search(pat, _n(txt)):
+                    return v
         return None
     for v, txt in options:
         nv, nt = _n(v), _n(txt)
@@ -171,37 +195,71 @@ class Participant:
         _dismiss_cookies(page)
         for attempt in range(3):
             frame, scan = self._find_form(page)
-            if any(f.get("captcha") for f in self._scan_all(page)):
+            if self._captcha(page):
                 return Result("skipped", "captcha", page.url)
             if frame is not None:
                 break
-            if attempt == 2 or not self._click_entry(page):
+            if attempt == 2:
                 return Result("skipped", "aucun formulaire trouvé", page.url)
+            new_page = self._click_entry(page)
+            if new_page is None:
+                return Result("skipped", "aucun formulaire trouvé", page.url)
+            page = new_page            # le bouton a pu ouvrir le jeu dans un nouvel onglet
             _settle(page)
+            _wait_for_email_field(page, 5000)
+            _dismiss_cookies(page)
         if scan["password"]:
             return Result("skipped", "création de compte demandée", page.url)
-        ok, why = self._fill(frame, scan)
-        if not ok:
-            return Result("skipped", why, page.url)
-        if self.dry_run:
-            return Result("skipped", "test à blanc : formulaire rempli, non envoyé", page.url)
-        if not self._submit(frame, scan):
-            return Result("failed", "bouton d'envoi introuvable", page.url)
-        _settle(page, 6000)
+        # formulaires en plusieurs étapes (e-mail d'abord, puis coordonnées…) : jusqu'à 3 écrans
+        filled_steps: list[tuple] = []
+        for step in range(3):
+            ok, why = self._fill(frame, scan)
+            if not ok:
+                return Result("skipped", why if step == 0 else f"étape {step + 1} : {why}", page.url)
+            if self.dry_run:
+                return Result("skipped", "test à blanc : formulaire rempli, non envoyé", page.url)
+            if not self._submit(frame, scan):
+                return Result("failed", "bouton d'envoi introuvable", page.url)
+            _settle(page, 6000)
+            filled_steps.append(_signature(scan))
+            nxt_frame, nxt = self._next_step(page)
+            if nxt_frame is None or _signature(nxt) in filled_steps:
+                break                       # pas de nouvel écran à remplir (ou le même, refusé)
+            if nxt["password"]:
+                return Result("skipped", "création de compte demandée", page.url)
+            frame, scan = nxt_frame, nxt
         return self._outcome(page, frame)
 
+    def _next_step(self, page: Page) -> tuple[Frame | None, dict]:
+        """Après un envoi : un nouveau formulaire avec des champs vides et sans message de réussite ?"""
+        body = _body_text(page)
+        if SUCCESS.search(body) or ALREADY.search(body) or self._captcha(page):
+            return None, {}
+        fr, scan = self._find_form(page)
+        if fr is None:
+            return None, {}
+        empty = [f for f in scan["fields"] if f["type"] not in ("checkbox", "radio", "hidden") and not f["value"]]
+        return (fr, scan) if empty else (None, {})
+
     # --- analyse ---
+    def _frames(self, page: Page) -> list[Frame]:
+        """Les cadres de la page, sauf ceux des fournisseurs de captcha eux-mêmes."""
+        return [fr for fr in page.frames if not CAPTCHA_FRAME.search(fr.url or "")]
+
     def _scan_all(self, page: Page) -> list[dict]:
         out = []
-        for fr in page.frames:
+        for fr in self._frames(page):
             try:
                 out.append(fr.evaluate(SCAN_JS))
             except Exception:  # noqa: BLE001 - iframe inaccessible
                 continue
         return out
 
+    def _captcha(self, page: Page) -> bool:
+        return any(f.get("captcha") for f in self._scan_all(page))
+
     def _find_form(self, page: Page) -> tuple[Frame | None, dict]:
-        for fr in page.frames:
+        for fr in self._frames(page):
             try:
                 scan = fr.evaluate(SCAN_JS)
             except Exception:  # noqa: BLE001
@@ -210,16 +268,27 @@ class Participant:
                 return fr, scan
         return None, {}
 
-    def _click_entry(self, page: Page) -> bool:
-        for fr in page.frames:
+    def _click_entry(self, page: Page) -> Page | None:
+        """Clique sur « Je participe » ; renvoie la page où continuer (nouvel onglet éventuel), ou None."""
+        ctx = page.context
+        before = len(ctx.pages)
+        for fr in self._frames(page):
             try:
                 loc = fr.get_by_role("button", name=ENTRY_BUTTON).or_(fr.get_by_role("link", name=ENTRY_BUTTON))
                 if loc.count():
                     loc.first.click(timeout=5000)
-                    return True
+                    page.wait_for_timeout(1500)
+                    if len(ctx.pages) > before:
+                        nxt = ctx.pages[-1]
+                        try:
+                            nxt.wait_for_load_state("domcontentloaded", timeout=20000)
+                        except PWTimeout:
+                            pass
+                        return nxt
+                    return page
             except Exception:  # noqa: BLE001
                 continue
-        return False
+        return None
 
     # --- remplissage ---
     def _fill(self, fr: Frame, scan: dict) -> tuple[bool, str]:
@@ -242,7 +311,8 @@ class Participant:
                     continue
                 if key == "civilite" or re.search(r"madame|monsieur|\bmme\b|\bm\.", _n(label)):
                     male = _n(self.ident.civilite) in ("m", "m.", "mr", "monsieur", "homme")
-                    target = r"monsieur|\bm\.?\b|\bmr\b|homme" if male else r"madame|mme|femme"
+                    target = (r"monsieur|\bm\.?\b|\bmr\b|homme|\bmale\b|\bherr\b" if male else
+                              r"madame|mme|femme|female|\bmrs?\b|\bms\b|\bfrau\b")
                     if re.search(target, _n(label)):
                         _safe_check(loc, True)
                         radios_done.add(group)
@@ -305,14 +375,8 @@ class Participant:
             return False
 
     def _outcome(self, page: Page, frame: Frame) -> Result:
-        texts = []
-        for fr in page.frames:
-            try:
-                texts.append(fr.locator("body").inner_text(timeout=5000))
-            except Exception:  # noqa: BLE001
-                continue
-        body = "\n".join(texts)
-        if any(f.get("captcha") for f in self._scan_all(page)) and not SUCCESS.search(body):
+        body = _body_text(page)
+        if self._captcha(page) and not SUCCESS.search(body):
             return Result("skipped", "captcha après envoi", page.url)
         if ALREADY.search(body):
             return Result("entered", "déjà participé", page.url)
@@ -327,6 +391,26 @@ class Participant:
         if ERROR.search(body):
             return Result("failed", "le site a refusé le formulaire", page.url)
         return Result("failed", "résultat inconnu après envoi", page.url)
+
+
+CAPTCHA_FRAME = re.compile(r"google\.com/recaptcha|recaptcha\.net|hcaptcha\.com|challenges\.cloudflare\.com|"
+                           r"arkoselabs|funcaptcha|geetest", re.I)
+
+
+def _body_text(page: Page) -> str:
+    texts = []
+    for fr in page.frames:
+        if CAPTCHA_FRAME.search(fr.url or ""):
+            continue
+        try:
+            texts.append(fr.locator("body").inner_text(timeout=5000))
+        except Exception:  # noqa: BLE001
+            continue
+    return "\n".join(texts)
+
+
+def _signature(scan: dict) -> tuple:
+    return tuple(sorted((f["name"], f["type"]) for f in scan.get("fields", [])))
 
 
 def _safe_check(loc, want: bool) -> None:
@@ -362,12 +446,15 @@ def _settle(page: Page, ms: int = 4000) -> None:
 
 
 COOKIE_BUTTON = re.compile(r"^(tout )?refuser|continuer sans accepter|refuser tout|tout refuser|reject all|"
-                           r"je refuse|non merci", re.I)
+                           r"je refuse|non merci|^reject|^decline|only (necessary|essential)|necessary only|"
+                           r"ablehnen|nur notwendige|weigeren|rechazar|rifiuta", re.I)
 
 
 def _dismiss_cookies(page: Page) -> None:
     """Refuse les cookies non essentiels quand la bannière le permet."""
     for fr in page.frames:
+        if CAPTCHA_FRAME.search(fr.url or ""):
+            continue
         try:
             loc = fr.get_by_role("button", name=COOKIE_BUTTON)
             if loc.count():
