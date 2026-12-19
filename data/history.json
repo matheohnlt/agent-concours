@@ -5,27 +5,27 @@
   "bricocash.fr": "2026-12-18",
   "bridelice.fr": "2026-12-18",
   "bureland.fr": "2026-12-18",
-  "cdiscount.com": "2026-12-18",
+  "cdiscount.com": "2026-12-19",
   "club.fromagerie-milleret.com": "2026-12-17",
   "concours-asterix-compotes.com": "2026-12-18",
   "copmed.fr": "2026-12-18",
   "culturevelo.com": "2026-12-18",
   "damart.fr": "2026-12-18",
   "docs.google.com": "2026-12-18",
-  "fr.rs-online.com": "2026-12-18",
+  "fr.rs-online.com": "2026-12-19",
   "fromagerie-milleret.com": "2026-12-17",
   "helium-connect.fr": "2026-12-18",
   "jeu-bzb.com": "2026-12-18",
   "jeu-grandmere.fr": "2026-12-18",
   "kikkoman.fr": "2026-12-18",
-  "lonelyplanet.fr": "2026-12-18",
+  "lonelyplanet.fr": "2026-12-19",
   "lp.mapa-assurances.fr": "2026-12-17",
   "maison-et-domotique.com": "2026-12-17",
-  "nobi-nobi.fr": "2026-12-18",
+  "nobi-nobi.fr": "2026-12-19",
   "produitenbretagne.bzh": "2026-12-18",
   "qatarairways.com": "2026-12-18",
   "royalkids.fr": "2026-12-18",
-  "rs-online.com": "2026-12-18",
+  "rs-online.com": "2026-12-19",
   "social-sb.com": "2026-12-18"
  },
  "events": [
@@ -3393,6 +3393,210 @@
     "délai dépassé": 21,
     "résultat inconnu après envoi": 38
    }
+  },
+  {
+   "date": "2026-12-19",
+   "key": "ledemondujeu:384870",
+   "kind": "entered",
+   "organizer": "nobi-nobi.fr",
+   "reason": "participation confirmée",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:443726",
+   "kind": "skipped",
+   "organizer": "Bridelice",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "contestgirl:590811",
+   "kind": "skipped",
+   "organizer": "Lexar",
+   "reason": "captcha",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "ledemondujeu:372372",
+   "kind": "entered",
+   "organizer": "cdiscount.com",
+   "reason": "participation confirmée",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "ledemondujeu:382708",
+   "kind": "entered",
+   "organizer": "lonelyplanet.fr",
+   "reason": "participation confirmée",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:485070",
+   "kind": "skipped",
+   "organizer": "BZB",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "contestgirl:594971",
+   "kind": "skipped",
+   "organizer": "Grey Wolf Expeditions",
+   "reason": "captcha",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:479099",
+   "kind": "skipped",
+   "organizer": "Parc Asterix",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "ledemondujeu:386989",
+   "kind": "failed",
+   "organizer": "intrepidtravel.fr",
+   "reason": "délai dépassé",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:485134",
+   "kind": "skipped",
+   "organizer": "Laboratoires Copmed",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "contestgirl:594984",
+   "kind": "failed",
+   "organizer": "G Adventures",
+   "reason": "délai dépassé",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:485117",
+   "kind": "skipped",
+   "organizer": "Produit en Bretagne",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "contestgirl:595024",
+   "kind": "skipped",
+   "organizer": "Beauty Rituala",
+   "reason": "champ inconnu obligatoire (Full Name Required | name | Alice Smith)",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:486771",
+   "kind": "skipped",
+   "organizer": "Maison et Domotique",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "contestgirl:594143",
+   "kind": "skipped",
+   "organizer": "Logitech G",
+   "reason": "captcha",
+   "time": "11:05"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:485010",
+   "kind": "skipped",
+   "organizer": "Brico Cash",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "contestgirl:594437",
+   "kind": "skipped",
+   "organizer": "Inclusive Adventures",
+   "reason": "captcha",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:485147",
+   "kind": "skipped",
+   "organizer": "RS Components",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:484981",
+   "kind": "skipped",
+   "organizer": "Atelier Tuffery",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "ledemondujeu:384388",
+   "kind": "entered",
+   "organizer": "rs-online.com",
+   "reason": "participation confirmée",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "jeuconcoursbiz:484986",
+   "kind": "skipped",
+   "organizer": "Adopt'",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "ledemondujeu:386977",
+   "kind": "skipped",
+   "organizer": "nedgis.com",
+   "reason": "captcha",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "contestgirl:594433",
+   "kind": "skipped",
+   "organizer": "BookThrone",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: app.ardalio.com, app.viralsweep.com, googleads.g.doubleclick.net)",
+   "time": "11:06"
+  },
+  {
+   "date": "2026-12-19",
+   "entered": 4,
+   "failed": 2,
+   "full": true,
+   "kind": "run",
+   "skipped": 17,
+   "sources": {
+    "contestgirl": 16,
+    "jeuconcoursbiz": 2474,
+    "ledemondujeu": 1315
+   },
+   "time": "11:06",
+   "top_reasons": {
+    "aucun formulaire trouvé": 11,
+    "captcha": 5,
+    "champ inconnu obligatoire": 1,
+    "délai dépassé": 2
+   }
   }
  ],
  "pages": {
@@ -3401,28 +3605,98 @@
   "bricocash.fr/jeuconcoursmensuel": "2026-12-18",
   "bridelice.fr/jeu-concours/tuto": "2026-12-18",
   "bureland.fr/concours40ansBureland": "2026-12-18",
-  "cdiscount.com/corner/tous-nos-jeux/defi-declic/v-1413554-1413554.html": "2026-12-18",
+  "cdiscount.com/corner/tous-nos-jeux/defi-declic/v-1413554-1413554.html": "2026-12-19",
   "club.fromagerie-milleret.com/jeu": "2026-12-17",
   "concours-asterix-compotes.com/inscription": "2026-12-18",
   "copmed.fr/fr/page/319-calendrier-de-l-avent-des-laboratoires-copmed": "2026-12-18",
   "culturevelo.com/Jeu-concours-Noel-2026": "2026-12-18",
   "damart.fr/jeu-noel-calendrier": "2026-12-18",
   "docs.google.com/forms/d/e/1FAIpQLScSnxBMhNaj8C_Y0sZjBnPn4i5JlDh23ThEK7xsth0JmF3YwA/viewform": "2026-12-18",
-  "fr.rs-online.com/web/content/m/calendrier-de-l-avent-fabricants": "2026-12-18",
+  "fr.rs-online.com/web/content/m/calendrier-de-l-avent-fabricants": "2026-12-19",
   "helium-connect.fr/nh_qualif/forms/6b05bb645d9715918ce4b6ce/confirm": "2026-12-18",
   "jeu-bzb.com/noel2026/0/VJYy7": "2026-12-18",
   "jeu-grandmere.fr/inscription": "2026-12-18",
   "jeu-grandmere.fr/mon-compte/merci": "2026-12-18",
   "kikkoman.fr/saison-de-l-umami-2026": "2026-12-18",
-  "lonelyplanet.fr/jeu-concours-de-noel-de-lonely-planet": "2026-12-18",
+  "lonelyplanet.fr/jeu-concours-de-noel-de-lonely-planet": "2026-12-19",
   "lp.mapa-assurances.fr/grand-jeu": "2026-12-17",
   "maison-et-domotique.com/176651-concours-noel-gagnez-une-nuki-smart-lock-pro": "2026-12-17",
-  "nobi-nobi.fr/jeu/concours-calendrier-de-lavent-nobinobi-2026": "2026-12-18",
+  "nobi-nobi.fr/jeu/concours-calendrier-de-lavent-nobinobi-2026": "2026-12-19",
   "produitenbretagne.bzh/nos-actualites/calendrier-de-lavent-2026-comptons-les-jours-ensemble": "2026-12-18",
   "qatarairways.com/fr-fr/offers/maldives-contest-coracora.html": "2026-12-18",
   "social-sb.com/zn/8g4rbiex3": "2026-12-18"
  },
  "participations": {
+  "contestgirl:590811": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Lexar",
+   "prize": "a Nintendo Switch 2 game console, a Pokemon Pokopia console bundle, a controller and more",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 470
+  },
+  "contestgirl:594143": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Logitech G",
+   "prize": "a headset with a keyboard and a mouse, worth $650",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 559
+  },
+  "contestgirl:594433": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "BookThrone",
+   "prize": "10 ebooks and a $200 Amazon gift card",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: app.ardalio.com, app.viralsweep.com, googleads.g.doubleclick.net)",
+   "status": "skipped",
+   "value": 172
+  },
+  "contestgirl:594437": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Inclusive Adventures",
+   "prize": "a $500 Great Wolf Lodge gift card and a Keurig K-Supreme coffee machine",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 430
+  },
+  "contestgirl:594971": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Grey Wolf Expeditions",
+   "prize": "a 4-day Orca Camp experience for one, from July 6-9 from Grey Wolf Expedition on Vancouver Island in British Columbia, worth $3,895",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 3349
+  },
+  "contestgirl:594984": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "G Adventures",
+   "prize": "a $4,999 G Adventures travel voucher",
+   "reason": "délai dépassé",
+   "status": "failed",
+   "value": 4299
+  },
+  "contestgirl:595024": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Beauty Rituala",
+   "prize": "one of five prizes of a $500 Eminence Organics prize box or one of 45 prizes of a $200 prize box",
+   "reason": "champ inconnu obligatoire (Full Name Required | name | Alice Smith)",
+   "status": "skipped",
+   "value": 430
+  },
   "jeuconcoursbiz:369828": {
    "count": 0,
    "first": "2026-12-16",
@@ -3436,11 +3710,11 @@
   "jeuconcoursbiz:443726": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "Bridelice",
    "prize": "5 lots composés de 1 carte cadeau de 1000 euros + des produits de la marque Bridélice",
-   "reason": "formulaire envoyé (confirmation non lue)",
-   "status": "entered",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
    "value": 1000
   },
   "jeuconcoursbiz:450107": {
@@ -3524,11 +3798,11 @@
    "value": 500
   },
   "jeuconcoursbiz:469138": {
-   "count": 1,
-   "first": "2026-12-18",
-   "last": "2026-12-18",
-   "organizer": "Cdiscount",
-   "prize": "6 bons d'achat Cdiscount de 500 euros",
+   "count": 3,
+   "first": "2026-12-17",
+   "last": "2026-12-19",
+   "organizer": "cdiscount.com",
+   "prize": "6 bons d'achat Cdiscount de 500€",
    "reason": "participation confirmée",
    "status": "entered",
    "value": 500
@@ -3633,6 +3907,16 @@
    "status": "skipped",
    "value": 1475
   },
+  "jeuconcoursbiz:479099": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Parc Asterix",
+   "prize": "3 séjours pour 4 personnes au Parc Astérix",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
+   "value": 800
+  },
   "jeuconcoursbiz:479411": {
    "count": 0,
    "first": "2026-12-18",
@@ -3715,10 +3999,10 @@
   },
   "jeuconcoursbiz:482869": {
    "count": 2,
-   "first": "2026-12-17",
-   "last": "2026-12-18",
-   "organizer": "Lonely Planet",
-   "prize": "1 bon d'achat GreenGo de 250 euros",
+   "first": "2026-12-18",
+   "last": "2026-12-19",
+   "organizer": "lonelyplanet.fr",
+   "prize": "1 bon d'achat GreenGo de 250€",
    "reason": "participation confirmée",
    "status": "entered",
    "value": 250
@@ -3883,6 +4167,16 @@
    "status": "skipped",
    "value": 800
   },
+  "jeuconcoursbiz:484981": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Atelier Tuffery",
+   "prize": "valeur 250 €",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
+   "value": 250
+  },
   "jeuconcoursbiz:484982": {
    "count": 0,
    "first": "2026-12-16",
@@ -3916,11 +4210,11 @@
   "jeuconcoursbiz:484986": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "Adopt'",
    "prize": "valeur 143 €",
-   "reason": "participation confirmée",
-   "status": "entered",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
    "value": 143
   },
   "jeuconcoursbiz:484989": {
@@ -4016,11 +4310,11 @@
   "jeuconcoursbiz:485010": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "Brico Cash",
    "prize": "valeur 299 €",
-   "reason": "participation confirmée",
-   "status": "entered",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
    "value": 299
   },
   "jeuconcoursbiz:485068": {
@@ -4036,11 +4330,11 @@
   "jeuconcoursbiz:485070": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "BZB",
    "prize": "1 bon d'achat \"BZB\" de 150 euros",
-   "reason": "participation confirmée",
-   "status": "entered",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
    "value": 150
   },
   "jeuconcoursbiz:485071": {
@@ -4076,11 +4370,11 @@
   "jeuconcoursbiz:485117": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "Produit en Bretagne",
    "prize": "1 bon cadeau \"Gîtes de France en Bretagne\" pour un séjour",
-   "reason": "participation confirmée",
-   "status": "entered",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
    "value": 800
   },
   "jeuconcoursbiz:485118": {
@@ -4106,11 +4400,11 @@
   "jeuconcoursbiz:485134": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "Laboratoires Copmed",
    "prize": "1 séjour bien-être Center Parcs",
-   "reason": "participation confirmée",
-   "status": "entered",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
    "value": 800
   },
   "jeuconcoursbiz:485135": {
@@ -4146,11 +4440,11 @@
   "jeuconcoursbiz:485147": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "RS Components",
    "prize": "valeur 287 €",
-   "reason": "participation confirmée",
-   "status": "entered",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
    "value": 287
   },
   "jeuconcoursbiz:485149": {
@@ -4864,14 +5158,14 @@
    "value": 500
   },
   "jeuconcoursbiz:485839": {
-   "count": 1,
+   "count": 2,
    "first": "2026-12-18",
-   "last": "2026-12-18",
-   "organizer": "Nobi nobi",
-   "prize": "1 lot composé d'1 console Nintendo Switch 2, de mangas et de goodies Nobi Nobi",
+   "last": "2026-12-19",
+   "organizer": "nobi-nobi.fr",
+   "prize": "1 lot comportant 1 Nintendo Switch 2 + mangas et goodies nobi nobi (741€)",
    "reason": "participation confirmée",
    "status": "entered",
-   "value": 470
+   "value": 741
   },
   "jeuconcoursbiz:485851": {
    "count": 0,
@@ -5012,6 +5306,16 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 100
+  },
+  "jeuconcoursbiz:486771": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "Maison et Domotique",
+   "prize": "valeur 459 €",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
+   "value": 459
   },
   "jeuconcoursbiz:486775": {
    "count": 0,
@@ -5524,9 +5828,9 @@
    "value": 500
   },
   "ledemondujeu:372372": {
-   "count": 2,
+   "count": 3,
    "first": "2026-12-17",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "cdiscount.com",
    "prize": "6 bons d'achat Cdiscount de 500€",
    "reason": "participation confirmée",
@@ -5754,9 +6058,9 @@
    "value": 300
   },
   "ledemondujeu:382708": {
-   "count": 1,
+   "count": 2,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "lonelyplanet.fr",
    "prize": "1 bon d'achat GreenGo de 250€",
    "reason": "participation confirmée",
@@ -5816,12 +6120,12 @@
   "ledemondujeu:383200": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
-   "organizer": "bridelice.fr",
-   "prize": "5 lots comportant 1 carte cadeaux de 200€ + 5 produits alimentaires Bridélice",
-   "reason": "formulaire envoyé (confirmation non lue)",
-   "status": "entered",
-   "value": 200
+   "last": "2026-12-19",
+   "organizer": "Bridelice",
+   "prize": "5 lots composés de 1 carte cadeau de 1000 euros + des produits de la marque Bridélice",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
+   "value": 1000
   },
   "ledemondujeu:383451": {
    "count": 0,
@@ -6166,12 +6470,12 @@
   "ledemondujeu:384380": {
    "count": 1,
    "first": "2026-12-18",
-   "last": "2026-12-18",
-   "organizer": "produitenbretagne.bzh",
-   "prize": "1 bon cadeau Gîtes de France en Bretagne pour un séjour (300€)",
-   "reason": "participation confirmée",
-   "status": "entered",
-   "value": 300
+   "last": "2026-12-19",
+   "organizer": "Produit en Bretagne",
+   "prize": "1 bon cadeau \"Gîtes de France en Bretagne\" pour un séjour",
+   "reason": "aucun formulaire trouvé (champs: 0; cadres: aucun)",
+   "status": "skipped",
+   "value": 800
   },
   "ledemondujeu:384381": {
    "count": 0,
@@ -6244,9 +6548,9 @@
    "value": 500
   },
   "ledemondujeu:384388": {
-   "count": 1,
+   "count": 2,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "rs-online.com",
    "prize": "Le 24/12 : 1 thermomètre infrarouge Testo (287€)",
    "reason": "participation confirmée",
@@ -6914,9 +7218,9 @@
    "value": 800
   },
   "ledemondujeu:384870": {
-   "count": 1,
+   "count": 2,
    "first": "2026-12-18",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "organizer": "nobi-nobi.fr",
    "prize": "1 lot comportant 1 Nintendo Switch 2 + mangas et goodies nobi nobi (741€)",
    "reason": "participation confirmée",
@@ -7502,6 +7806,26 @@
    "reason": "aucun formulaire trouvé",
    "status": "skipped",
    "value": 300
+  },
+  "ledemondujeu:386977": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "nedgis.com",
+   "prize": "1 lampe baladeuse d'extérieur Bux Roger Pradier (199€)",
+   "reason": "captcha",
+   "status": "skipped",
+   "value": 199
+  },
+  "ledemondujeu:386989": {
+   "count": 0,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "organizer": "intrepidtravel.fr",
+   "prize": "1 voyage pour 1 personne au Vietnam avec vols aller-retour au départ de Paris (2299€)",
+   "reason": "délai dépassé",
+   "status": "failed",
+   "value": 2299
   }
  },
  "wins": []
